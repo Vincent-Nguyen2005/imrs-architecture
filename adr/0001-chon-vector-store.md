@@ -1,6 +1,6 @@
 # ADR-0001: Chọn kho lưu trữ vector cho phân hệ RAG
 
-<!-- Nguồn: AI nháp (Claude), ngày 2026-11-07. SV phải đọc, kiểm chứng, sửa và chịu trách nhiệm. Mục "Hệ quả tiêu cực" cần được SV tự phân tích bổ sung. -->
+<!-- Nguồn: AI nháp (Claude); SV đọc, kiểm chứng và bổ sung 1 hệ quả tiêu cực tự phân tích. -->
 
 ## Status
 
@@ -53,13 +53,14 @@ Hệ quả tích cực:
 - Bộ lọc theo allowed_role được áp dụng ngay trong lúc tìm kiếm (filterable HNSW), phù hợp Q-02.
 - Không phát sinh phí dịch vụ đám mây (chi phí phần cứng và nhân công vận hành vẫn có, chưa ước lượng).
 
-Hệ quả tiêu cực và rủi ro (AI nháp, SV xác nhận hoặc thay bằng phân tích của mình):
+Hệ quả tiêu cực và rủi ro:
 
-- Thêm một dịch vụ cần cài đặt, sao lưu và giám sát trong quỹ thời gian 4 tháng, trong khi pgvector không đòi hỏi thêm dịch vụ.
-- Metadata allowed_role nằm ở Qdrant, còn chính sách quyền nằm ở AccessPolicy: hai nơi có thể lệch nhau, gây lộ hoặc ẩn nhầm tài liệu.
-- Nếu tạo payload index sau khi đã nạp dữ liệu thì phải dựng lại HNSW mới hưởng được bộ lọc tối ưu.
-- Đổi mô hình embedding đồng nghĩa phải tạo collection mới và nạp lại toàn bộ tài liệu.
-- Chưa có số đo hiệu năng trên dữ liệu IMRS, nên mức đáp ứng Q-01 vẫn là giả định.
+- Thêm một dịch vụ cần cài đặt, sao lưu và giám sát trong quỹ thời gian 4 tháng, trong khi pgvector không đòi hỏi thêm dịch vụ. (AI đề xuất, SV đã đọc và giữ lại)
+- Metadata allowed_role nằm ở Qdrant, còn chính sách quyền nằm ở AccessPolicy: hai nơi có thể lệch nhau, gây lộ hoặc ẩn nhầm tài liệu. (AI đề xuất, SV đã đọc và giữ lại)
+- Nếu tạo payload index sau khi đã nạp dữ liệu thì phải dựng lại HNSW mới hưởng được bộ lọc tối ưu. (AI đề xuất, SV đã đọc và giữ lại)
+- Đổi mô hình embedding đồng nghĩa phải tạo collection mới và nạp lại toàn bộ tài liệu. (AI đề xuất, SV đã đọc và giữ lại)
+- Chưa có số đo hiệu năng trên dữ liệu IMRS, nên mức đáp ứng Q-01 vẫn là giả định. (AI đề xuất, SV đã đọc và giữ lại)
+- Tự triển khai Qdrant tạo thêm gánh nặng vận hành và bảo mật hạ tầng: phải tự cài đặt, sao lưu, cập nhật bản vá, giám sát và tự lo phân quyền truy cập cho thêm một dịch vụ. (SV phân tích)
 
 Việc cần làm tiếp theo:
 

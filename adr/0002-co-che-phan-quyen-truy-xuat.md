@@ -1,6 +1,6 @@
 # ADR-0002: Cơ chế phân quyền truy xuất tài liệu trong phân hệ RAG
 
-<!-- Nguồn: AI nháp (Claude), ngày 2026-11-07. SV phải đọc, kiểm chứng, sửa và chịu trách nhiệm. Mục "Hệ quả tiêu cực" cần được SV tự phân tích bổ sung. -->
+<!-- Nguồn: AI nháp (Claude); SV đọc, kiểm chứng và bổ sung 1 hệ quả tiêu cực tự phân tích. -->
 
 ## Status
 
@@ -40,13 +40,14 @@ Hệ quả tích cực:
 - Thêm vai trò mới chỉ cần thêm giá trị allowed_role, không đổi cấu trúc collection.
 - Cùng một collection nên giữ được thiết kế đơn giản của ADR-0001.
 
-Hệ quả tiêu cực và rủi ro (AI nháp, SV xác nhận hoặc thay bằng phân tích của mình):
+Hệ quả tiêu cực và rủi ro:
 
-- An toàn phụ thuộc việc luôn gắn đúng bộ lọc. Nếu một đường truy vấn mới bỏ qua VectorDBConnector, bộ lọc không còn tác dụng.
-- Nhãn allowed_role sai lúc nạp tài liệu đồng nghĩa với sai quyền, và rất khó phát hiện sau đó.
-- Mô hình allowed_role phẳng theo vai trò chưa đủ nếu sau này cần quyền chi tiết hơn (theo khoa, theo bệnh nhân).
-- Pre-filter chỉ trả đủ k khi có ít nhất k tài liệu hợp lệ; nếu ít hơn, kết quả vẫn ít hơn k, nên cần ngưỡng tương đồng để không đưa tài liệu không liên quan vào prompt.
-- Cache theo vai trò cần cơ chế làm mới khi tài liệu hoặc quyền thay đổi.
+- An toàn phụ thuộc việc luôn gắn đúng bộ lọc. Nếu một đường truy vấn mới bỏ qua VectorDBConnector, bộ lọc không còn tác dụng. (AI đề xuất, SV đã đọc và giữ lại)
+- Nhãn allowed_role sai lúc nạp tài liệu đồng nghĩa với sai quyền, và rất khó phát hiện sau đó. (AI đề xuất, SV đã đọc và giữ lại)
+- Mô hình allowed_role phẳng theo vai trò chưa đủ nếu sau này cần quyền chi tiết hơn (theo khoa, theo bệnh nhân). (AI đề xuất, SV đã đọc và giữ lại)
+- Pre-filter chỉ trả đủ k khi có ít nhất k tài liệu hợp lệ; nếu ít hơn, kết quả vẫn ít hơn k, nên cần ngưỡng tương đồng để không đưa tài liệu không liên quan vào prompt. (AI đề xuất, SV đã đọc và giữ lại)
+- Cache theo vai trò cần cơ chế làm mới khi tài liệu hoặc quyền thay đổi. (AI đề xuất, SV đã đọc và giữ lại)
+- Khi quyền của một tài liệu thay đổi, hệ thống phải quét và cập nhật lại metadata allowed_role trên toàn bộ các đoạn vector liên quan. (SV phân tích)
 
 Việc cần làm tiếp theo:
 

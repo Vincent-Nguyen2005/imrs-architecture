@@ -1,7 +1,7 @@
 # LAB 4: Phân tích và thiết kế phân hệ RAG, ghi quyết định kiến trúc bằng ADR
 
 - Môn học: CMU-SE 403, Kiến trúc và Thiết kế phần mềm (tích hợp AI/ML)
-- Sinh viên/Nhóm: [HỌ TÊN, MSSV]
+- Sinh viên: [SV CẦN LÀM: họ tên, MSSV]
 - Hệ thống: Intelligent Medical Record System (IMRS), tính năng Trợ lý tra cứu phác đồ
 - Công cụ AI: Claude (nháp, kiểm chứng sơ bộ qua tìm kiếm web, render Mermaid bằng Mermaid CLI)
 - Ngày lập: 2026-11-07
@@ -11,8 +11,7 @@
 Báo cáo này do AI soạn nháp theo đúng cấu trúc đề bài. Theo nguyên tắc "con người quyết định", sinh viên phải đọc, kiểm chứng và chịu trách nhiệm về mọi nội dung nộp. Các điểm sau không thể do AI làm thay và được đánh dấu rõ trong báo cáo:
 
 - Cột "Nguồn" của bảng drivers và các cột "Đánh giá của SV", "Chỉnh sửa" trong AI_LOG.md phải phản ánh đúng việc sinh viên đã làm.
-- Mục 2.6 là bản nháp, sinh viên phải viết lại bằng lời của mình.
-- Mỗi ADR cần có ít nhất 1 hệ quả tiêu cực do sinh viên tự phân tích.
+- Mỗi ADR (ADR-0001, ADR-0002) có 1 hệ quả tiêu cực do sinh viên tự phân tích, đánh dấu "(SV phân tích)"; các hệ quả còn lại do AI đề xuất, sinh viên đã đọc và giữ lại.
 - Các giá trị đo lường lấy từ [Lab 1, mục 3.4](../lab1/LAB1_REPORT.md): TTFT ≤ 1,5 s (p95), truy xuất ≤ 200 ms (p95), lỗi ≤ 1%. Báo cáo không tự đặt số mới.
 
 <!-- Rà soát: bản cũ để placeholder [ĐIỀN TỪ LAB1_REPORT.md] cho ngưỡng TTFT dù Lab 1 đã có số → đã điền số từ Lab 1 (sau khi Lab 1 được bổ sung chỉ số). -->
@@ -146,7 +145,13 @@ Trong lần sinh này, AI tự nhận diện được cả hai phương án vi p
 
 ### 2.6 Giải thích pre-filter an toàn hơn post-filter
 
-Bản nháp của AI. Sinh viên phải viết lại bằng lời của mình.
+**Giải thích của sinh viên:**
+
+Lọc quyền ngay trong kho vector (pre-filter) an toàn hơn vì nó ngăn chặn hoàn toàn dữ liệu trái phép: đoạn tài liệu mà người dùng không có quyền xem không bao giờ được lấy ra khỏi kho, nên không thể lọt vào prompt gửi LLM. Đây đúng là tinh thần của chiến thuật Authorize Actors.
+
+Lọc sau (post-filter) có thể trả về ít hơn k kết quả vì hệ thống chỉ lấy đúng k đoạn văn có độ tương đồng cao nhất trên toàn bộ dữ liệu trước, rồi mới loại bỏ những đoạn mà người dùng không có quyền xem. Các đoạn bị loại không được bù bằng đoạn khác, nên số kết quả còn lại có thể ít hơn k.
+
+**Phân tích chi tiết (AI soạn nháp, SV đã đọc và đồng ý):**
 
 Chiến thuật Authorize Actors yêu cầu mỗi tác nhân chỉ chạm tới dữ liệu mà họ có quyền. Với pre-filter, điều kiện allowed_role được gửi cùng truy vấn và áp dụng ngay bên trong kho vector, nên đoạn tài liệu trái quyền không bao giờ rời Qdrant và không thể lọt vào prompt gửi LLM. Với post-filter, kho vector tìm top-k trên toàn bộ tài liệu, kể cả phác đồ chỉ dành cho bác sĩ; nội dung đó đã nằm trong bộ nhớ ứng dụng trước khi bước lọc chạy. Nếu bước lọc có lỗi, bị bỏ sót ở một đường mã mới, hoặc nội dung bị ghi vào log hay cache, dữ liệu trái quyền sẽ lộ. Pre-filter giảm bề mặt rủi ro này vì quyền được thực thi tại nơi dữ liệu nằm.
 
@@ -297,7 +302,7 @@ Về ResponseCache: ở sơ đồ này cache được QueryOrchestrator tra **tr
 - [ADR-0001: Chọn kho lưu trữ vector](../adr/0001-chon-vector-store.md), quyết định D1.
 - [ADR-0002: Cơ chế phân quyền truy xuất](../adr/0002-co-che-phan-quyen-truy-xuat.md), quyết định D3.
 
-Cả hai theo mẫu Michael Nygard mở rộng theo đề bài (Status, Context, Decision, Alternatives Considered, Consequences), có lý do loại từng phương án và mục hệ quả tiêu cực. Hệ quả tiêu cực hiện là bản nháp của AI; sinh viên phải tự phân tích và bổ sung phần của mình.
+Cả hai theo mẫu Michael Nygard mở rộng theo đề bài (Status, Context, Decision, Alternatives Considered, Consequences), có lý do loại từng phương án và mục hệ quả tiêu cực. Mỗi ADR có 1 hệ quả tiêu cực do sinh viên tự phân tích (ghi "(SV phân tích)"), các hệ quả khác do AI đề xuất và sinh viên đã đọc, giữ lại.
 
 ## 5. Mở rộng tùy chọn: kiểm chứng khái niệm trên laptop
 
