@@ -1,0 +1,50 @@
+@startuml cc_view
+title IMRS - Component & Connector View (luồng ghi âm bệnh án)
+skinparam componentStyle uml2
+
+component "WebClient\n(Browser)" as WC {
+  portout "httpOut" as wc_out
+}
+
+component "APIGateway\n(Reverse Proxy)" as GW {
+  portin "httpsIn" as gw_in
+  portout "amqpPub" as gw_pub
+  portout "sqlOut" as gw_sql
+  portout "fileOut" as gw_file
+}
+
+queue "MessageQueue (RabbitMQ)\nexchange: audio.jobs\nqueue: transcription\nDLQ: transcription.dlq" as MQ {
+  portin "amqpIn" as mq_in
+  portout "amqpOut" as mq_out
+}
+
+component "TranscriptionWorker x N\n(Python, consumer group stt-workers,\nprefetch = 1)" as TW {
+  portin "amqpConsume" as tw_in
+  portout "sqlOut" as tw_sql
+  portout "fileIn" as tw_file
+}
+
+database "Database\n(PostgreSQL)" as DB {
+  portin "tcp5432" as db_in
+}
+
+storage "AudioStore\n(ổ đĩa nội bộ)" as FS {
+  portin "fsIn" as fs_in
+}
+
+wc_out -down-> gw_in : HTTP/REST (HTTPS)\nPOST /audio\nGET /audio/{id}/status
+gw_pub -down-> mq_in : AMQP 0-9-1\npublish job
+mq_out -down-> tw_in : AMQP 0-9-1\nconsume + ACK
+gw_sql -down-> db_in : SQL/TCP\ntạo job, đọc trạng thái
+tw_sql -down-> db_in : SQL/TCP\nghi transcript
+gw_file -down-> fs_in : file I/O\nlưu audio
+tw_file -down-> fs_in : file I/O\nđọc audio
+
+note right of TW
+  Concurrency: N instance cùng tiêu thụ một queue
+  (competing consumers). Mỗi message chỉ giao
+  cho 1 worker; worker lỗi trước khi ACK thì
+  message được giao lại cho worker khác.
+  Tăng N để tăng thông lượng mà không đổi Gateway.
+end note
+@enduml

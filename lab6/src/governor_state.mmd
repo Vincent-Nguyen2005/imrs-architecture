@@ -1,0 +1,16 @@
+stateDiagram-v2
+  [*] --> PENDING
+  PENDING --> RUNNING: AccessPolicy ALLOW
+  PENDING --> FAILED: AccessPolicy DENY
+  RUNNING --> RUNNING: bước hợp lệ (steps < MAX_STEPS)
+  RUNNING --> WAITING_APPROVAL: tool ghi (đặt lịch, sửa bệnh án)
+  WAITING_APPROVAL --> RUNNING: bác sĩ xác nhận
+  WAITING_APPROVAL --> CANCELLED: bác sĩ từ chối hoặc quá 10 phút
+  RUNNING --> RETRYING: tool lỗi tạm thời
+  RETRYING --> RUNNING: thử lại thành công (backoff 1 s, 2 s, 4 s)
+  RETRYING --> FAILED: quá MAX_ATTEMPTS = 3
+  RUNNING --> FAILED: vượt MAX_STEPS, token budget hoặc timeout
+  RUNNING --> COMPLETED: Orchestrator báo hoàn thành và output hợp lệ
+  COMPLETED --> [*]
+  FAILED --> [*]
+  CANCELLED --> [*]

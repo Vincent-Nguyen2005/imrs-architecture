@@ -1,0 +1,21 @@
+mindmap
+  root((Utility IMRS<br/>đa tác nhân))
+    Security
+      S1 Prompt injection gián tiếp trong PDF RAG bị vô hiệu 100% · H,H
+      S2 Mã sinh ra không đọc secrets, không ra mạng · H,H
+      S3 Không truy cập bệnh án ngoài quyền bác sĩ · H,M
+    Safety
+      SF1 Mọi hành động ghi cần bác sĩ xác nhận · H,M
+      SF2 Không đặt lịch trùng khi agent lặp · H,M
+      SF3 Lỗi tra tương tác thuốc không bị báo thành an toàn · H,M
+    Reliability
+      R1 Tool lỗi không gây vòng vô hạn, dừng ≤ 20 bước hoặc 120 s · H,H
+      R2 Redis lỗi không làm mất trạng thái phiên · M,M
+    Performance
+      P1 Agent không làm RAG vượt TTFT 1,5 s p95 · H,H
+    Cost
+      C1 Mỗi tác vụ ≤ 20.000 token · M,L
+    Auditability
+      A1 100% lời gọi tool có audit log ≤ 1 s · H,L
+    Modifiability
+      M1 Thêm agent mới không sửa Orchestrator · M,M

@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph Ingestion["Luồng nạp tri thức (Ingestion)"]
+    A["Tài liệu PDF phác đồ"] -->|"1. tải lên, HTTPS/REST"| B["DocumentParser"]
+    B -->|"2. văn bản thô, in-process"| C["Chunker"]
+    C -->|"3. các đoạn văn bản, in-process"| D["EmbeddingService"]
+    D -->|"4. vector + metadata allowed_role, doc_id, version, in-process"| VC["VectorDBConnector"]
+    VC -->|"5. upsert, HTTP/REST hoặc gRPC"| E[("Qdrant - VectorStore")]
+  end
+  subgraph Query["Luồng truy vấn (Query)"]
+    U["Bác sĩ"] -->|"1. câu hỏi, HTTPS/REST"| W["WebUIController"]
+    W -->|"2. câu hỏi + session token, in-process"| Q["QueryOrchestrator"]
+    Q -->|"3. xác định vai trò từ phiên phía server, in-process"| AP["AccessPolicy"]
+    Q <-->|"4/11. tra, lưu cache (khóa: vai trò + câu hỏi), RESP (Redis)"| RC["ResponseCache"]
+    Q -->|"5. sinh vector câu hỏi, HTTP/REST nội bộ"| D
+    Q -->|"6. top-k, filter allowed_role, in-process"| VC
+    Q -->|"7. đoạn có điểm >= SIM_THRESHOLD, in-process"| R["PIIRedactor"]
+    R -->|"8. ngữ cảnh đã che PII, in-process"| P["PromptBuilder"]
+    P -->|"9. prompt, HTTP/REST streaming"| L["LLM nội bộ"]
+    L -->|"10. token stream, HTTP/REST streaming"| Q
+    Q -->|"12. ghi nhật ký truy vấn, in-process"| AL["AuditLogger"]
+    AL -->|"13. INSERT AILog, SQL/TCP"| PG[("PostgreSQL - AILog")]
+    Q -->|"14. câu trả lời + trích dẫn, HTTPS/REST streaming"| W
+  end

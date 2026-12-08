@@ -1,0 +1,51 @@
+@startuml data_model
+title IMRS - Data Model (IE notation)
+hide circle
+skinparam linetype ortho
+
+entity "Patient" as patient {
+  * patient_id : UUID <<PK>>
+  --
+  * full_name : VARCHAR(120)
+  * date_of_birth : DATE
+  gender : VARCHAR(10)
+  * created_at : TIMESTAMP
+}
+
+entity "AppUser" as appuser {
+  * user_id : UUID <<PK>>
+  --
+  * username : VARCHAR(60) <<UNIQUE>>
+  * role : VARCHAR(20)
+  * department : VARCHAR(60)
+}
+
+entity "MedicalRecord" as record {
+  * record_id : UUID <<PK>>
+  --
+  * patient_id : UUID <<FK>>
+  * uploaded_by : UUID <<FK>>
+  * file_type : VARCHAR(10)
+  * status : VARCHAR(20)
+  file_path : VARCHAR(255)
+  entities_json : JSONB
+  * uploaded_at : TIMESTAMP
+}
+
+entity "AILog" as ailog {
+  * log_id : UUID <<PK>>
+  --
+  * user_id : UUID <<FK>>
+  record_id : UUID <<FK>> (nullable)
+  * query_text_redacted : TEXT
+  response_text : TEXT
+  * model_version : VARCHAR(40)
+  cited_doc_ids : TEXT[]
+  * created_at : TIMESTAMP
+}
+
+patient ||--o{ record : "1 : 0..* has"
+appuser ||--o{ record : "1 : 0..* uploads"
+appuser ||--o{ ailog : "1 : 0..* performs"
+record |o--o{ ailog : "0..1 : 0..* about"
+@enduml

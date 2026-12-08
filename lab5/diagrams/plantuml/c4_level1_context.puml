@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+title IMRS - System Context (C4 Level 1)
+Person(doctor, "Bác sĩ", "Tra cứu phác đồ, tóm tắt bệnh án qua giao diện chat")
+Person_Ext(patient, "Bệnh nhân", "Chủ thể dữ liệu; nhận tài liệu hướng dẫn qua bác sĩ. Không truy cập IMRS trực tiếp (giả định)")
+System(imrs, "IMRS", "Trích xuất thực thể y khoa, Trợ lý tra cứu phác đồ (RAG), tóm tắt bệnh án; chạy hoàn toàn trong mạng nội bộ")
+System_Ext(his, "HIS bệnh viện", "Hệ thống thông tin bệnh viện hiện có")
+Rel(doctor, imrs, "Đặt câu hỏi, tải bệnh án, xem câu trả lời có trích dẫn", "HTTPS")
+Rel(doctor, patient, "Khám, tư vấn, trao tài liệu hướng dẫn", "Trực tiếp")
+Rel(imrs, his, "Trao đổi dữ liệu hành chính/lịch khám (giả định)", "HTTPS/REST")
+SHOW_LEGEND()
+@enduml

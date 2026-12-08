@@ -1,0 +1,87 @@
+@startuml sequence_transcription
+title Bác sĩ gửi ghi âm bệnh án - xử lý bất đồng bộ
+autonumber
+actor "Bác sĩ" as Doc
+participant "WebClient" as WC
+participant "APIGateway" as GW
+database "AudioStore" as FS
+queue "MessageQueue\n(RabbitMQ)" as MQ
+participant "TranscriptionWorker" as TW
+participant "Whisper STT\n(GPU)" as STT
+database "PostgreSQL" as DB
+
+Doc -> WC : Ghi âm, bấm Gửi
+activate WC
+WC -> GW : POST /audio (multipart)
+activate GW
+GW -> FS : lưu file audio
+activate FS
+FS --> GW : audio_path
+deactivate FS
+GW -> DB : INSERT job(id, status=QUEUED)
+activate DB
+DB --> GW : job_id
+deactivate DB
+GW -> MQ : publish {job_id, audio_path}
+activate MQ
+MQ --> GW : publisher confirm
+deactivate MQ
+GW --> WC : 202 Accepted {job_id}
+deactivate GW
+WC --> Doc : "Đang xử lý..."
+deactivate WC
+
+== Xử lý nền (bất đồng bộ) ==
+MQ -> TW : deliver message
+activate MQ
+activate TW
+TW -> DB : UPDATE job status=PROCESSING
+activate DB
+DB --> TW : ok
+deactivate DB
+TW -> FS : đọc audio
+activate FS
+FS --> TW : bytes
+deactivate FS
+TW -> STT : transcribe(audio)
+activate STT
+alt STT thành công
+  STT --> TW : transcript
+  TW -> DB : INSERT transcript, status=DONE
+  activate DB
+  DB --> TW : commit ok
+  deactivate DB
+  TW -> MQ : basic.ack
+  note right of MQ : Chỉ ACK sau khi lưu xong;\nworker chết trước ACK thì\nmessage được giao lại
+else STT lỗi, còn lượt retry (attempt < 3)
+  STT --> TW : error / timeout
+  TW -> MQ : basic.nack(requeue) + retry_count+1
+  note right of MQ : Retry có exponential backoff\n(qua delay queue)
+else STT lỗi, hết lượt retry
+  STT --> TW : error / timeout
+  TW -> DB : UPDATE job status=FAILED
+  activate DB
+  DB --> TW : ok
+  deactivate DB
+  TW -> MQ : basic.reject(requeue=false)
+  note right of MQ : Message chuyển sang\ntranscription.dlq
+end
+deactivate STT
+deactivate TW
+deactivate MQ
+
+== Bác sĩ nhận kết quả (polling) ==
+loop mỗi 2 s đến khi DONE hoặc FAILED
+  WC -> GW : GET /audio/{job_id}/status
+  activate WC
+  activate GW
+  GW -> DB : SELECT status, transcript
+  activate DB
+  DB --> GW : status (+ transcript)
+  deactivate DB
+  GW --> WC : 200 {status, transcript?}
+  deactivate GW
+  deactivate WC
+end
+WC --> Doc : Hiển thị transcript hoặc thông báo lỗi
+@enduml

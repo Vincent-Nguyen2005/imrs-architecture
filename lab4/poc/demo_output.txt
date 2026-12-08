@@ -1,0 +1,28 @@
+Câu hỏi: 'Bệnh nhân tăng huyết áp cần theo dõi tim thế nào' | vai trò: bác sĩ | k=3
+  pre-filter : 3 kết quả
+    D1  cos=1.000  Phác đồ tăng huyết áp (giả lập)
+    D2  cos=0.000  Phác đồ đái tháo đường (giả lập)
+    D3  cos=0.000  Phác đồ kháng sinh (giả lập)
+  post-filter: 3 kết quả
+    D1  cos=1.000  Phác đồ tăng huyết áp (giả lập)
+    D2  cos=0.000  Phác đồ đái tháo đường (giả lập)
+    D3  cos=0.000  Phác đồ kháng sinh (giả lập)
+
+Câu hỏi: 'chế độ ăn cho người đường huyết cao' | vai trò: bệnh nhân | k=3
+  pre-filter : 2 kết quả
+    D4  cos=0.894  Hướng dẫn dinh dưỡng cho người đường huyết cao (giả lập)
+    D5  cos=0.289  Hướng dẫn chăm sóc trẻ em nhiễm khuẩn (giả lập)
+  post-filter: 2 kết quả
+    D4  cos=0.894  Hướng dẫn dinh dưỡng cho người đường huyết cao (giả lập)
+    D5  cos=0.289  Hướng dẫn chăm sóc trẻ em nhiễm khuẩn (giả lập)
+
+Câu hỏi: 'dùng kháng sinh khi nhiễm khuẩn' | vai trò: bệnh nhân | k=3
+  pre-filter : 2 kết quả
+    D5  cos=0.408  Hướng dẫn chăm sóc trẻ em nhiễm khuẩn (giả lập)
+    D4  cos=0.000  Hướng dẫn dinh dưỡng cho người đường huyết cao (giả lập)
+  post-filter: 1 kết quả
+    D5  cos=0.408  Hướng dẫn chăm sóc trẻ em nhiễm khuẩn (giả lập)
+
+cosine(a, 10a) = 1.0
+cosine(a, c)   = 0.0
+khoảng cách Euclid(a, 10a) = 20.125 (rất lớn dù cùng hướng)

@@ -1,0 +1,18 @@
+flowchart LR
+  DEV["1. Thay đổi model / prompt<br/>(Git branch, tag prompt-vX.Y.Z)"] -->|"PR, CI"| EVAL["2. Đánh giá offline<br/>golden set 200 câu"]
+  EVAL -->|"đạt ngưỡng"| APPROVE{"3. Người phê duyệt<br/>Trưởng khoa + Kiến trúc sư"}
+  EVAL -->|"không đạt"| DEV
+  APPROVE -->|"từ chối"| DEV
+  APPROVE -->|"đồng ý"| REG["4. MLflow Model Registry<br/>alias challenger"]
+  REG -->|"triển khai"| CANARY["5. Shadow / canary<br/>10% lưu lượng, 3 ngày"]
+  CANARY -->|"telemetry ổn"| PROD["6. Production<br/>alias champion"]
+  CANARY -->|"vượt ngưỡng"| RB
+  PROD -->|"metrics, feedback"| MON["7. Giám sát<br/>TTFT p95, fallback, drift K-S"]
+  MON -->|"cảnh báo nghiêm trọng"| RB["8. Rollback<br/>trả alias champion về bản trước"]
+  MON -->|"drift, phản hồi xấu"| DEV
+  RB -->|"phân tích sự cố"| DEV
+  AUD[("Audit log<br/>AILog / PostgreSQL")]
+  APPROVE -.->|"ghi ai duyệt, khi nào"| AUD
+  REG -.->|"ghi phiên bản"| AUD
+  PROD -.->|"ghi model_version mỗi câu trả lời"| AUD
+  RB -.->|"ghi lý do rollback"| AUD

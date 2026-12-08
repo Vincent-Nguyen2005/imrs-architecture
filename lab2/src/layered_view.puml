@@ -1,0 +1,41 @@
+@startuml layered_view
+title IMRS - Layered View
+skinparam packageStyle rectangle
+skinparam defaultTextAlignment center
+
+package "Presentation Layer" as P {
+  component WebUIController
+  component SpeechInterface
+}
+package "Business Logic Layer" as B {
+  component QueryOrchestrator
+  component RecordParser
+  component PIIRedactor
+}
+package "Persistence Layer" as S {
+  component RelationalDBConnector
+  component VectorDBConnector
+}
+package "Database Layer" as D {
+  database PostgreSQL
+  database Qdrant
+}
+
+' Presentation -> Business (chi lop ke duoi)
+WebUIController -down-> QueryOrchestrator : request
+SpeechInterface -down-> QueryOrchestrator : text query
+WebUIController -down-> RecordParser : upload record
+
+' Business -> Persistence
+QueryOrchestrator -down-> RelationalDBConnector : read/write records
+QueryOrchestrator -down-> VectorDBConnector : vector search
+RecordParser -down-> RelationalDBConnector : save entities
+PIIRedactor -down-> RelationalDBConnector : load PII dictionary
+
+' Persistence -> Database
+RelationalDBConnector -down-> PostgreSQL : SQL
+VectorDBConnector -down-> Qdrant : REST/gRPC
+
+' Sap xep trong lop (khong phai phu thuoc)
+QueryOrchestrator -[hidden]right- PIIRedactor
+@enduml

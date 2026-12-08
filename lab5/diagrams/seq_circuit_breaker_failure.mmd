@@ -1,0 +1,57 @@
+sequenceDiagram
+  autonumber
+  actor Doc as Bác sĩ
+  participant BE as IMRS Backend
+  participant RR as RequestRouter
+  participant BS as BatchScheduler
+  participant CB as CircuitBreaker
+  participant PW as Primary LLM Worker
+  participant FW as Fallback LLM Worker
+
+  Note over CB: Trạng thái = CLOSED
+  Doc->>BE: Gửi câu hỏi
+  BE->>RR: POST /infer (streaming)
+  RR->>BS: enqueue(request)
+  BS->>CB: submit(batch)
+  loop đến khi số lần lỗi liên tiếp = FAILURE_THRESHOLD
+    CB->>PW: infer(batch)
+    PW--xCB: không phản hồi (quá TIMEOUT)
+    Note over CB: failure_count += 1 (retry có backoff, tối đa MAX_RETRY)
+  end
+  Note over CB: CLOSED -> OPEN (bắt đầu đếm OPEN_TIMEOUT)
+  CB->>FW: infer(batch) [fallback]
+  FW-->>CB: stream token
+  CB-->>BS: kết quả + degraded=true
+  BS-->>RR: kết quả + degraded=true
+  RR-->>BE: stream + cờ degraded=true
+  BE-->>Doc: Câu trả lời + thông báo "Đang dùng mô hình dự phòng, chất lượng có thể thấp hơn"
+
+  Note over CB: Trạng thái = OPEN (fail fast)
+  Doc->>BE: Câu hỏi tiếp theo
+  BE->>RR: POST /infer
+  RR->>BS: enqueue(request)
+  BS->>CB: submit(batch)
+  CB->>FW: infer(batch) [không gọi mô hình chính]
+  FW-->>CB: stream token
+  CB-->>BE: kết quả + degraded=true (qua BS, RR)
+  BE-->>Doc: Câu trả lời + thông báo suy giảm
+
+  Note over CB: Hết OPEN_TIMEOUT -> HALF-OPEN
+  Doc->>BE: Câu hỏi tiếp theo
+  BE->>RR: POST /infer
+  RR->>BS: enqueue(request)
+  BS->>CB: submit(batch)
+  CB->>PW: infer(batch) [yêu cầu thử]
+  alt Mô hình chính phản hồi thành công
+    PW-->>CB: stream token
+    Note over CB: HALF-OPEN -> CLOSED (reset failure_count)
+    CB-->>BE: kết quả + degraded=false (qua BS, RR)
+    BE-->>Doc: Câu trả lời bình thường, gỡ thông báo suy giảm
+  else Mô hình chính vẫn lỗi
+    PW--xCB: quá TIMEOUT
+    Note over CB: HALF-OPEN -> OPEN (đặt lại OPEN_TIMEOUT)
+    CB->>FW: infer(batch) [fallback]
+    FW-->>CB: stream token
+    CB-->>BE: kết quả + degraded=true (qua BS, RR)
+    BE-->>Doc: Câu trả lời + thông báo suy giảm
+  end

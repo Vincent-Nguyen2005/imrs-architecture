@@ -1,0 +1,107 @@
+@startuml class_recordparser
+title RecordParser - Class Diagram
+skinparam classAttributeIconSize 0
+
+enum FileType {
+  PDF
+  IMAGE
+}
+enum RecordStatus {
+  UPLOADED
+  PARSING
+  PARSED
+  FAILED
+}
+enum EntityType {
+  DRUG
+  DIAGNOSIS
+  DOSAGE
+  SYMPTOM
+  PROCEDURE
+}
+
+class PatientRecord {
+  - recordId : UUID
+  - patientId : UUID
+  - fileType : FileType
+  - status : RecordStatus
+  - filePath : String
+  - uploadedAt : DateTime
+  + getRecordId() : UUID
+  + getFileType() : FileType
+  + markStatus(s : RecordStatus) : void
+}
+
+class RecordParser {
+  - textExtractors : Map<FileType, ITextExtractor>
+  - entityExtractor : IEntityExtractor
+  - parserVersion : String
+  + parseRecord(record : PatientRecord) : MedicalEntities
+  # detectFileType(record : PatientRecord) : FileType
+  # extractText(record : PatientRecord) : String
+  # runNER(text : String) : List<MedicalEntity>
+  - validate(entities : List<MedicalEntity>) : boolean
+}
+
+interface ITextExtractor <<interface>> {
+  + extract(filePath : String) : String
+  + supports(type : FileType) : boolean
+}
+class PdfTextExtractor {
+  + extract(filePath : String) : String
+  + supports(type : FileType) : boolean
+}
+class OcrTextExtractor {
+  - language : String
+  + extract(filePath : String) : String
+  + supports(type : FileType) : boolean
+}
+
+interface IEntityExtractor <<interface>> {
+  + extractEntities(text : String) : List<MedicalEntity>
+}
+class MedicalNERModel {
+  - modelPath : String
+  - modelVersion : String
+  + extractEntities(text : String) : List<MedicalEntity>
+}
+
+class MedicalEntities {
+  - recordId : UUID
+  - entities : List<MedicalEntity>
+  - createdAt : DateTime
+  + filterByConfidence(threshold : float) : MedicalEntities
+  + getByType(type : EntityType) : List<MedicalEntity>
+  + exportToJSON() : String
+  + getEntityCount() : int
+}
+
+class MedicalEntity {
+  - text : String
+  - type : EntityType
+  - confidence : float
+  - startOffset : int
+  - endOffset : int
+}
+
+' Quan he goc cua de
+RecordParser .right.> PatientRecord : uses
+RecordParser -down-> MedicalEntities : creates
+
+' Realization
+PdfTextExtractor ..|> ITextExtractor
+OcrTextExtractor ..|> ITextExtractor
+MedicalNERModel ..|> IEntityExtractor
+
+' Association co boi so
+RecordParser "1" --> "1..*" ITextExtractor : textExtractors
+RecordParser "1" --> "1" IEntityExtractor : entityExtractor
+
+' Composition
+MedicalEntities "1" *-- "0..*" MedicalEntity : contains
+
+' Dependency den enum
+MedicalEntity ..> EntityType
+PatientRecord ..> FileType
+PatientRecord ..> RecordStatus
+@enduml

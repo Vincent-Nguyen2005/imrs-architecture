@@ -1,0 +1,49 @@
+sequenceDiagram
+  autonumber
+  actor Doc as Bác sĩ
+  participant GV as ExecutionGovernor
+  participant AP as AccessPolicy
+  participant OR as OrchestratorAgent (LLM)
+  participant SU as SummaryAgent
+  participant DI as DrugInteractionAgent
+  participant SC as SchedulingAgent
+  participant SB as Sandbox (Docker --network none)
+  participant RD as Redis session:sid:patient:pid
+  participant AL as AuditLogger
+  Doc->>GV: yêu cầu + session token
+  GV->>AP: checkPatientAccess(doctor, X)
+  alt bác sĩ không phụ trách bệnh nhân X
+    AP-->>GV: DENY
+    GV->>AL: log DENIED
+    GV-->>Doc: 403 từ chối
+  else được phép
+    AP-->>GV: ALLOW + tool allow-list theo ngữ cảnh
+    loop steps <= MAX_STEPS và tokens <= budget và elapsed <= timeout
+      GV->>OR: bước tiếp theo
+      OR-->>GV: đề xuất tool call (JSON)
+      GV->>GV: kiểm tra allow-list + schema
+      GV->>AL: log tool call
+      alt summarize
+        GV->>SU: summarize(X) với nội dung RAG trong khối <untrusted>
+        SU-->>GV: tóm tắt + output validation
+      else check_drug_interaction (chỉ đọc)
+        GV->>DI: check(X, danh sách thuốc)
+        DI-->>GV: JSON status + interactions, status=ERROR thì báo "chưa kiểm tra được"
+      else book (hành động ghi)
+        GV-->>Doc: đề xuất lịch, chờ xác nhận (HITL)
+        Doc->>GV: Xác nhận
+        GV->>SC: book(X, idempotency_key)
+        SC-->>GV: booking_id (trùng key thì trả lại lịch cũ)
+      else run code
+        GV->>SB: chạy mã, non-root, read-only, timeout 30 s
+        SB-->>GV: stdout hoặc lỗi
+      end
+      GV->>RD: SET key có TTL, ACL theo phiên
+    end
+    alt vượt giới hạn hoặc tool lỗi quá max attempts
+      GV->>AL: log FAILED
+      GV-->>Doc: trạng thái FAILED + lý do
+    else hoàn tất
+      GV-->>Doc: kết quả + trích dẫn
+    end
+  end
