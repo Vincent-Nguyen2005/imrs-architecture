@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Container>
+title IMRS - Container View (C4 Level 2)
+Person(doctor, "Bác sĩ", "Người dùng chính")
+System_Boundary(imrs, "IMRS") {
+  Container(web, "Web App", "Trình duyệt, SPA", "Giao diện chat; hiển thị cờ degraded")
+  Container(apigw, "API Gateway", "Reverse proxy", "Điểm vào duy nhất: TLS, xác thực")
+  Container(backend, "IMRS Backend", "Python/FastAPI", "QueryOrchestrator, PIIRedactor, kiểm quyền phía máy chủ")
+  Container(llmgw, "LLM Serving Gateway", "Python", "Định tuyến, giới hạn tần suất, cache, gom lô động, circuit breaker")
+  Container(primary, "Primary LLM Worker", "GPU RTX 4090", "Mô hình chính")
+  Container(fallback, "Fallback LLM Worker", "CPU", "Mô hình nhỏ dự phòng")
+  ContainerDb(vec, "Vector Store", "Qdrant", "Vector + metadata allowed_role")
+  ContainerDb(pg, "PostgreSQL", "PostgreSQL", "Bệnh án, AILog")
+  ContainerQueue(mq, "Message Queue", "RabbitMQ", "Tác vụ nền bất đồng bộ (Lab 3)")
+  Container(mon, "Monitoring Stack", "Công cụ chưa chọn - Lab 7", "Độ trễ, tỷ lệ fallback, cảnh báo")
+}
+System_Ext(his, "HIS bệnh viện", "Hệ thống thông tin bệnh viện hiện có")
+Rel(doctor, web, "Sử dụng", "HTTPS")
+Rel(web, apigw, "Gọi API", "HTTPS/REST")
+Rel(apigw, backend, "Chuyển tiếp yêu cầu đã xác thực", "HTTP/REST")
+Rel(backend, llmgw, "Gửi prompt đã qua PIIRedactor", "HTTP/REST, streaming")
+Rel(llmgw, primary, "Suy luận theo lô, stream token", "HTTP/REST, streaming")
+Rel(llmgw, fallback, "Suy luận khi Breaker Open", "HTTP/REST, streaming")
+Rel(backend, vec, "Tìm top-k có lọc allowed_role", "HTTP/REST")
+Rel(backend, pg, "Đọc/ghi bệnh án, AILog", "SQL/TCP")
+Rel(backend, mq, "Đẩy tác vụ nền", "AMQP")
+Rel(backend, his, "Trao đổi dữ liệu (giả định)", "HTTPS/REST")
+Rel(mon, llmgw, "Thu thập /metrics (pull)", "HTTP")
+SHOW_LEGEND()
+@enduml

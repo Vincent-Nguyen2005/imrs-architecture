@@ -1,0 +1,25 @@
+sequenceDiagram
+  autonumber
+  actor Doc as Bác sĩ
+  participant O as OrchestratorAgent (LLM)
+  participant S as SummaryAgent
+  participant D as DrugInteractionAgent
+  participant K as SchedulingAgent
+  participant DA as DataAnalysisAgent
+  participant CE as CodeExecutionTool (app server)
+  participant R as Redis task:id (shared state)
+  Doc->>O: "Tóm tắt bệnh án X, kiểm tra tương tác thuốc, đặt lịch tái khám sau 2 tuần"
+  loop đến khi LLM trả lời "hoàn thành" (không giới hạn bước, token, thời gian)
+    O->>S: Tóm tắt bệnh án (qua RAG Lab 4)
+    S->>S: chèn nguyên văn đoạn truy xuất vào prompt
+    S-->>O: Bản tóm tắt (có thể mang lệnh injection)
+    O->>D: Kiểm tra tương tác thuốc (API CSDL thuốc nội bộ)
+    D-->>O: Kết quả (lỗi/timeout không được phân biệt với "không có tương tác")
+    O->>K: Đặt lịch tái khám (gọi lại ở mọi vòng)
+    K-->>O: Đã ghi lịch ngay (không hỏi bác sĩ, không idempotency)
+    O->>DA: Phân tích chỉ số xét nghiệm
+    DA->>CE: exec(mã tự sinh) bằng service account backend
+    CE-->>DA: Kết quả (có thể đọc .env, gọi ra mạng)
+    O->>R: Lưu trạng thái task:id (không TTL, không ACL)
+  end
+  O-->>Doc: Kết quả tổng hợp (không audit log)

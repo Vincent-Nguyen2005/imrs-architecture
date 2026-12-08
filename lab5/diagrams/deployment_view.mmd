@@ -1,0 +1,38 @@
+flowchart TB
+  subgraph HOSP["Mạng nội bộ bệnh viện - dữ liệu bệnh nhân KHÔNG có đường ra Internet"]
+    direction TB
+    subgraph CLI["Trạm làm việc của bác sĩ"]
+      WEB["Trình duyệt: Web App"]
+    end
+    subgraph APP["Nút máy chủ ứng dụng (CPU)"]
+      direction LR
+      APIGW["API Gateway"]
+      BE["IMRS Backend"]
+      GW["LLM Serving Gateway<br/>+ Redis ResponseCache<br/>(cùng nút, loopback)"]
+      FB["Fallback LLM Worker<br/>(CPU)"]
+      MQ["Message Queue<br/>RabbitMQ"]
+      MON["Monitoring Stack"]
+    end
+    subgraph GPUN["Nút máy chủ GPU - 1 x RTX 4090 24GB"]
+      PW["Primary LLM Worker"]
+    end
+    subgraph DBN["Nút cơ sở dữ liệu"]
+      direction LR
+      PG[("PostgreSQL")]
+      QD[("Qdrant<br/>Vector Store")]
+    end
+    HIS["HIS bệnh viện"]
+    FW{{"Firewall biên: egress DENY ALL<br/>cho các nút IMRS"}}
+  end
+  INET(("Internet"))
+  WEB -->|"HTTPS"| APIGW
+  APIGW -->|"HTTP/REST"| BE
+  BE -->|"HTTP/REST, streaming"| GW
+  GW -->|"HTTP/REST, streaming<br/>(chính)"| PW
+  GW -->|"HTTP/REST, streaming<br/>(dự phòng)"| FB
+  BE -->|"SQL/TCP"| PG
+  BE -->|"HTTP/REST"| QD
+  BE -->|"AMQP"| MQ
+  BE -->|"HTTPS/REST (giả định)"| HIS
+  MON -.->|"pull /metrics"| GW
+  FW -.-x|"CHẶN: không có luồng dữ liệu ra ngoài"| INET

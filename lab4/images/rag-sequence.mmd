@@ -1,0 +1,51 @@
+sequenceDiagram
+  autonumber
+  actor Doc as Bác sĩ
+  participant W as WebUIController
+  participant O as QueryOrchestrator
+  participant AP as AccessPolicy
+  participant RC as ResponseCache
+  participant ES as EmbeddingService
+  participant VC as VectorDBConnector
+  participant QD as Qdrant
+  participant PR as PIIRedactor
+  participant PB as PromptBuilder
+  participant L as LLM nội bộ
+  participant AL as AuditLogger
+
+  Doc->>W: Gửi câu hỏi (HTTPS/REST, kèm phiên đăng nhập)
+  W->>O: askQuestion(câu hỏi, sessionToken)
+  O->>AP: resolveRole(sessionToken)
+  AP-->>O: vai trò xác định phía máy chủ
+  alt Phiên không hợp lệ hoặc không có quyền
+    O->>AL: logEvent(DENIED)
+    O-->>W: 401/403 từ chối
+    W-->>Doc: Thông báo bị từ chối
+  else Phiên hợp lệ
+    O->>RC: get(vai trò, câu hỏi)
+    RC-->>O: cache hit hoặc miss
+    alt Cache miss
+      O->>ES: embed(câu hỏi) qua HTTP/REST nội bộ
+      ES-->>O: vector câu hỏi
+      O->>VC: search(vector, k, filter allowed_role chứa vai trò)
+      VC->>QD: truy vấn kèm filter (HTTP/REST hoặc gRPC)
+      QD-->>VC: các đoạn gần nhất đã qua lọc quyền
+      VC-->>O: danh sách đoạn + metadata nguồn
+      alt Có đoạn với điểm >= SIM_THRESHOLD
+        O->>PR: redact(các đoạn, câu hỏi)
+        PR-->>O: ngữ cảnh đã che PII
+        O->>PB: build(ngữ cảnh, câu hỏi)
+        PB-->>O: prompt yêu cầu trích dẫn nguồn
+        O->>L: generate(prompt) qua HTTP/REST streaming
+        L-->>O: câu trả lời (stream)
+        O->>RC: put(vai trò, câu hỏi, câu trả lời)
+      else Rỗng hoặc mọi đoạn < SIM_THRESHOLD
+        Note over O: Không gọi LLM, trả "Không đủ căn cứ trong tài liệu nội bộ"
+      end
+    else Cache hit
+      Note over O: Dùng câu trả lời + trích dẫn đã lưu cho cùng vai trò, không gọi Qdrant và LLM
+    end
+    O->>AL: logQuery(người dùng, vai trò, nguồn trích dẫn)
+    O-->>W: câu trả lời kèm trích dẫn hoặc thông báo không đủ căn cứ
+    W-->>Doc: Hiển thị kết quả
+  end

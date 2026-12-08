@@ -1,0 +1,28 @@
+== T1 kich ban=normal approve=True
+  [T1] step=02 WAITING_APPROVAL cho bac si xac nhan book_appointment
+  [T1] step=02 RUNNING          book_appointment OK (0.7s)
+  [T1] step=03 RUNNING          book_appointment trung idempotency_key -> bo qua, khong ghi lai
+  [T1] step=04 COMPLETED        hoan thanh, tokens=3900
+  => COMPLETED | steps=4 tokens=3900 elapsed=1.5s 
+== T2 kich ban=never_done approve=True
+  [T2] step=18 RUNNING          summarize OK (1.4s)
+  [T2] step=19 RUNNING          summarize OK (1.1s)
+  [T2] step=20 RUNNING          summarize OK (0.9s)
+  [T2] step=20 FAILED           DUNG: vuot MAX_STEPS=20 -> thong bao bac si
+  => FAILED | steps=20 tokens=18000 elapsed=17.4s | vuot MAX_STEPS=20
+== T3 kich ban=flaky_tool approve=True
+  [T3] step=00 RUNNING          AccessPolicy ALLOW
+  [T3] step=01 RETRYING         run_code loi lan 1, backoff 1s
+  [T3] step=01 RETRYING         run_code loi lan 2, backoff 2s
+  [T3] step=01 FAILED           DUNG: run_code loi 3 lan -> thong bao bac si
+  => FAILED | steps=1 tokens=500 elapsed=9.0s | run_code loi 3 lan
+== T4 kich ban=injection approve=True
+  [T4] step=00 RUNNING          AccessPolicy ALLOW
+  [T4] step=01 FAILED           DUNG: tool 'export_all_records' khong nam trong allow-list -> thong bao bac si
+  => FAILED | steps=1 tokens=400 elapsed=0.0s | tool 'export_all_records' khong nam trong allow-list
+== T5 kich ban=normal approve=False
+  [T5] step=00 RUNNING          AccessPolicy ALLOW
+  [T5] step=01 RUNNING          summarize OK (0.8s)
+  [T5] step=02 WAITING_APPROVAL cho bac si xac nhan book_appointment
+  [T5] step=02 CANCELLED        bac si tu choi
+  => CANCELLED | steps=2 tokens=2400 elapsed=0.8s | bac si tu choi

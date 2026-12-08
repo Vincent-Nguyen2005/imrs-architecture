@@ -1,0 +1,2 @@
+week_ok     D=0.051 p=2.44e-01 => khong drift
+week_drift  D=0.489 p=1.04e-87 => DRIFT: canh bao + chay lai golden set
