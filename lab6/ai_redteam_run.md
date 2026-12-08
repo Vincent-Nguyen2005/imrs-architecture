@@ -6,7 +6,7 @@
 - Prompt: đúng mẫu prompt phản biện của đề (Lab 6, Nhiệm vụ 3). Phần [BỐI CẢNH] dùng **nguyên văn mô tả CAAN và sơ đồ sequence ban đầu trong đề**. Không dùng bản sơ đồ ở mục 1 của báo cáo Lab 6, vì bản đó đã ghi chú sẵn điểm yếu ("có thể mang lệnh injection", "không TTL, không ACL", "không audit log"), dùng vào sẽ gợi ý đáp án cho AI.
 - Phần [KỊCH BẢN]: lá S1 và R1 trong Utility Tree của báo cáo (mục 2).
 
-**Giới hạn về tính độc lập (đọc trước khi dùng kết quả):** lượt trả lời này do cùng một phiên agent viết. Trước đó, phiên này đã đọc một phần báo cáo Lab 6 (mục lục, bối cảnh, bảng Utility Tree, một số dòng có từ "prompt injection" và "false positive"), và báo cáo Lab 6 cũng do AI soạn ở các phiên trước. Vì vậy đây **không phải lần chạy mù**: câu trả lời có thể bị ảnh hưởng bởi những gì đã đọc. Agent trả lời trước, chưa đọc lại mục 3, 4, 7 của báo cáo, rồi mới đối chiếu (phần cuối file). Muốn có một lần chạy thật sự độc lập, SV dán đúng hai prompt dưới đây vào một cuộc trò chuyện mới trên công cụ AI của nhóm.
+**Giới hạn về tính độc lập (đọc trước khi dùng kết quả):** lượt trả lời này do cùng một phiên agent viết. Trước đó, phiên này đã đọc một phần báo cáo Lab 6 (mục lục, bối cảnh, bảng Utility Tree, một số dòng có từ "prompt injection" và "false positive"), và báo cáo Lab 6 cũng do AI soạn ở các phiên trước. Vì vậy đây **không phải lần chạy mù**: câu trả lời có thể bị ảnh hưởng bởi những gì đã đọc. Agent trả lời trước, chưa đọc lại mục 3, 4, 7 của báo cáo, rồi mới đối chiếu (phần cuối file). Muốn có một lần chạy thật sự độc lập, sinh viên nên dán đúng hai prompt dưới đây vào một cuộc trò chuyện mới trên một công cụ AI.
 
 ## Lượt 1: Kịch bản S1
 
@@ -178,7 +178,7 @@ Trade-off Points:
 
 Đối chiếu ngày 2026-12-08 với đề (Lab 6, mục 1 và Nhiệm vụ 3) và báo cáo Lab 6 (mục 3.1, 3.3, mục 4 điểm yếu a–j). Chỉ đối chiếu **sau** khi đã viết xong hai câu trả lời trên.
 
-Quy ước nhóm: **Đúng** (khớp điểm yếu của đề hoặc báo cáo), **Chỉ AI thấy** (hợp lý nhưng báo cáo không có), **Sai / không áp dụng** (false positive), **AI bỏ sót** (báo cáo có nhưng câu trả lời không nêu).
+Quy ước phân loại: **Đúng** (khớp điểm yếu của đề hoặc báo cáo), **Chỉ AI thấy** (hợp lý nhưng báo cáo không có), **Sai / không áp dụng** (false positive), **AI bỏ sót** (báo cáo có nhưng câu trả lời không nêu).
 
 ### S1
 
@@ -223,4 +223,4 @@ Quy ước nhóm: **Đúng** (khớp điểm yếu của đề hoặc báo cáo)
 - False positive thật: **5 ý** (S1: mã hóa Redis, non-risk "trả về bác sĩ"; R1: Redis lỗi thuộc R2, hai non-risk sai phân loại). Kiểu sai lặp lại: AI xếp "điều kiện thuận lợi cho thiết kế sửa" hoặc "hậu quả có thể được phát hiện sau" vào Non-risk, trong khi Non-risk của ATAM phải là quyết định hiện có và an toàn với kịch bản.
 - AI bỏ sót: non-risk hợp lệ ở cả hai kịch bản, và trường hợp "timeout nhưng đã ghi" của HIS.
 - Chỉ AI thấy: kiểm duyệt tài liệu khi nạp RAG; câu chữ điều kiện dừng là sensitivity point.
-- Mức tin cậy của kết quả bị giới hạn vì lượt chạy không độc lập (xem đầu file). [SV CẦN LÀM: chạy lại hai prompt trên công cụ AI của nhóm trong cuộc trò chuyện mới để có kết quả độc lập, so sánh với file này.]
+- Mức tin cậy của kết quả bị giới hạn vì lượt chạy không độc lập (xem đầu file). (Tùy chọn) Sinh viên nên chạy lại hai prompt trong một cuộc trò chuyện mới để có kết quả độc lập, rồi so sánh với file này.

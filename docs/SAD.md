@@ -1,10 +1,10 @@
 # Software Architecture Document - Intelligent Medical Record System (IMRS)
 
 - Môn học: CMU-SE 403, Lab 7 (tổng hợp Lab 1 đến Lab 6 theo mẫu arc42)
-- Sinh viên/Nhóm: [SV CẦN LÀM: họ tên, MSSV]
+- Sinh viên: [SV CẦN LÀM: họ tên, MSSV]
 - Phiên bản: 1.0, ngày 2026-12-08
 - Quy ước: mọi con số có ghi nguồn trong ngoặc, ví dụ `(Lab 1, ASR-01)`. Số nào là giả định hoặc quyết định thiết kế thì ghi rõ và trỏ tới ADR.
-- Dấu vết Nháp – Kiểm – Sửa: bản nháp do AI soạn. Chú thích `<!-- Rà soát (AI): ... -->` là chỗ AI tự sửa khi rà soát. Chú thích `<!-- SV sửa: ... -->` chỉ dành cho câu **sinh viên** đã sửa sau khi đọc và kiểm chứng. [SV CẦN LÀM: thêm `<!-- SV sửa: ... -->` tại các câu nhóm đã sửa.]
+- Dấu vết Nháp – Kiểm – Sửa: bản nháp do AI soạn. Chú thích `<!-- Rà soát (AI): ... -->` là chỗ AI tự sửa khi rà soát. Chú thích `<!-- SV sửa: ... -->` chỉ dành cho câu **sinh viên** đã sửa sau khi đọc và kiểm chứng. (Tùy chọn) Nếu sinh viên tự sửa câu nào trong SAD thì thêm `<!-- SV sửa: ... -->` tại câu đó.
 
 ## Executive Summary (dành cho Ban Giám đốc)
 
@@ -28,9 +28,9 @@
 
 **Chi phí so với ngân sách 15.000 USD (Lab 1, BC-01).** Phần mềm dùng toàn bộ là mã nguồn mở nên không tốn bản quyền (PostgreSQL, Qdrant, RabbitMQ, mô hình AI mã nguồn mở; Lab 4, Lab 5). Không mua thêm GPU. Ngân sách dành cho nhân công triển khai, phần cứng bổ sung (RAM, ổ đĩa cho máy chủ ứng dụng) và kiểm thử.
 
-<!-- Rà soát (AI): phiên D thay dòng [SV CẦN LÀM] bằng bảng ước tính. Mọi con số là giả định của nhóm, chưa có báo giá; không trích giá sản phẩm cụ thể. -->
+<!-- Rà soát (AI): phiên D thay dòng [SV CẦN LÀM] bằng bảng ước tính. Mọi con số là giả định (ước tính), chưa có báo giá; không trích giá sản phẩm cụ thể. -->
 
-Bảng dưới là **ước tính của nhóm**, chưa phải báo giá. Phần A là các giả định, mỗi dòng một con số: nhóm chỉ cần sửa cột "Giá trị", rồi tính lại phần B theo công thức ghi ở cột "Cách tính". [SV xác nhận: thay từng giá trị bằng báo giá/đơn giá thực tế và ghi nguồn, ngày lấy giá.]
+Bảng dưới là **ước tính của sinh viên**, chưa phải báo giá. Phần A là các giả định, mỗi dòng một con số: sinh viên chỉ cần sửa cột "Giá trị", rồi tính lại phần B theo công thức ghi ở cột "Cách tính". [SV xác nhận: thay từng giá trị bằng báo giá/đơn giá thực tế và ghi nguồn, ngày lấy giá.]
 
 Phần A. Giả định (sửa tại đây):
 
@@ -62,7 +62,7 @@ Theo ước tính này, dự án nằm trong ngân sách. Nếu báo giá thật
 
 ### So sánh văn phong bản kỹ thuật và bản điều hành do AI viết
 
-Cả bản kỹ thuật (mục 1 đến 12) và bản điều hành ở trên đều do AI (Claude) soạn. Bản kỹ thuật dùng thuật ngữ chính xác ("TTFT p95", "circuit breaker", "pre-filter `allowed_role`"), trỏ tới ADR và Lab nguồn cho từng con số, phù hợp kiến trúc sư và giảng viên. Bản điều hành đổi chỉ số kỹ thuật thành trải nghiệm người dùng ("câu trả lời bắt đầu hiện ra trong khoảng 1,5 giây"), mỗi rủi ro đi kèm hậu quả và cách xử lý thay vì giải thích cơ chế, và kết thúc bằng điều cần Ban Giám đốc quyết định. Điểm AI làm chưa tốt ở bản điều hành: không có số liệu chi phí nào trong Lab 1 đến 6 nên AI không thể nói "còn dư bao nhiêu so với 15.000 USD", phần quan trọng nhất với Ban Giám đốc. Ở bản đầu, báo cáo cố ý không tự đặt con số mà để `[SV CẦN LÀM]`; phiên D thêm bảng ước tính có ghi rõ giả định, chờ nhóm thay bằng báo giá thật. [SV CẦN LÀM: đọc lại hai bản, ghi nhận xét của nhóm về chỗ nào bản điều hành vẫn còn khó hiểu với người không làm kỹ thuật.]
+Cả bản kỹ thuật (mục 1 đến 12) và bản điều hành ở trên đều do AI (Claude) soạn. Bản kỹ thuật dùng thuật ngữ chính xác ("TTFT p95", "circuit breaker", "pre-filter `allowed_role`"), trỏ tới ADR và Lab nguồn cho từng con số, phù hợp kiến trúc sư và giảng viên. Bản điều hành đổi chỉ số kỹ thuật thành trải nghiệm người dùng ("câu trả lời bắt đầu hiện ra trong khoảng 1,5 giây"), mỗi rủi ro đi kèm hậu quả và cách xử lý thay vì giải thích cơ chế, và kết thúc bằng điều cần Ban Giám đốc quyết định. Điểm AI làm chưa tốt ở bản điều hành: không có số liệu chi phí nào trong Lab 1 đến 6 nên AI không thể nói "còn dư bao nhiêu so với 15.000 USD", phần quan trọng nhất với Ban Giám đốc. Ở bản đầu, báo cáo cố ý không tự đặt con số mà để `[SV CẦN LÀM]`; phiên D thêm bảng ước tính có ghi rõ giả định, chờ sinh viên thay bằng báo giá thật. (Tùy chọn) Sinh viên đọc lại hai bản và ghi nhận xét về chỗ nào bản điều hành vẫn còn khó hiểu với người không làm kỹ thuật.
 
 ## 1. Introduction and Goals
 

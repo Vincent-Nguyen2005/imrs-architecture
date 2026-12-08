@@ -2,7 +2,7 @@
 
 Kiến trúc của **Intelligent Medical Record System (IMRS)**: bác sĩ tải bệnh án PDF/ảnh đơn thuốc, hệ thống trích xuất thực thể y khoa và cung cấp trợ lý hỏi đáp phác đồ dùng RAG, chạy hoàn toàn trong mạng nội bộ bệnh viện.
 
-- Sinh viên/Nhóm: [SV CẦN LÀM: họ tên, MSSV, vai trò]
+- Sinh viên: [SV CẦN LÀM: họ tên, MSSV]
 - Tài liệu tổng hợp: [docs/SAD.md](docs/SAD.md) (arc42, có Executive Summary)
 - Báo cáo rà soát và việc còn lại: [REVIEW_REPORT.md](REVIEW_REPORT.md)
 

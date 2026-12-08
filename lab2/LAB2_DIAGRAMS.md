@@ -1,7 +1,7 @@
 # LAB 2 - STATIC STRUCTURAL MODELING
 
 - Môn học: CMU-SE 403
-- Sinh viên/Nhóm: [SV CẦN LÀM: họ tên, MSSV]
+- Sinh viên: [SV CẦN LÀM: họ tên, MSSV]
 - Công cụ: PlantUML 1.2024.8 (render cục bộ bằng `java -jar plantuml.jar -tpng`)
 
 <!-- Rà soát: bản cũ vẽ cả 3 sơ đồ bằng Mermaid trong khi đề yêu cầu PlantUML; Layered View dùng cặp mũi tên request/response hai chiều nên có mũi tên đi lên (vi phạm phụ thuộc một chiều); Class Diagram thiếu interface/realization, thiếu enum EntityType, thiếu filterByConfidence; Data Model để AILog phụ thuộc Patient thay vì người dùng/bác sĩ → đã vẽ lại toàn bộ bằng PlantUML, giữ nội dung đúng (tên lớp, PK/FK, phần thuyết minh). -->

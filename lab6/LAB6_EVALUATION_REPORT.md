@@ -1,7 +1,7 @@
 # LAB 6 - ĐÁNH GIÁ KIẾN TRÚC HỆ ĐA TÁC NHÂN (ATAM rút gọn) VÀ GUARDRAILS
 
 - Môn học: CMU-SE 403
-- Sinh viên/Nhóm: [SV CẦN LÀM: họ tên, MSSV từng thành viên]
+- Sinh viên: [SV CẦN LÀM: họ tên, MSSV]
 - Công cụ AI: Claude (soạn nháp phân tích, sơ đồ, script). Nhật ký ở [AI_LOG.md](../AI_LOG.md).
 - Ngày lập: 2026-12-08
 
@@ -9,16 +9,7 @@
 
 ## 0. Phân vai và minh bạch
 
-[SV CẦN LÀM: điền họ tên, MSSV vào cột Thành viên; sửa cột Phần phụ trách nếu nhóm chia khác.]
-
-| Vai trò trong buổi đánh giá | Thành viên | Phần phụ trách (gợi ý) |
-| --- | --- | --- |
-| Kiến trúc sư trình bày | | Mục 1 (kiến trúc, approaches), mục 6 (guardrails) |
-| Người đánh giá (evaluator) | | Mục 3 (phân tích kịch bản), mục 4 (điểm yếu) |
-| Đại diện bên liên quan (bác sĩ, IT bệnh viện) | | Mục 2.1 (hiệu chỉnh Utility Tree theo bối cảnh bệnh viện), mục 5 |
-| Thư ký | | Mục 7 (so sánh nhóm và AI), AI_LOG |
-
-Các phần "nhóm phát hiện" ở mục 7 chỉ được điền từ thảo luận nhóm thật. Báo cáo này **không** giả lập thảo luận nhóm.
+Bài làm cá nhân. Sinh viên lần lượt đóng vai Kiến trúc sư (trình bày kiến trúc), Đánh giá viên và Đại diện stakeholder (bác sĩ, quản trị CNTT bệnh viện); công cụ AI đóng vai đánh giá viên bổ sung theo đúng đề. Đề thiết kế cho nhóm 3–4 người; vì làm cá nhân, phần "nhóm phát hiện" được hiểu là "sinh viên tự phân tích trước khi hỏi AI" (mục 1.1).
 
 ## 1. Kiến trúc được đánh giá và các Approaches
 
@@ -65,6 +56,15 @@ sequenceDiagram
 
 ![Kiến trúc trước khi có guardrails](images/before.svg)
 
+### 1.1 Nhận định ban đầu của sinh viên (viết trước khi hỏi AI)
+
+Đọc kiến trúc CAAN, hai chỗ em thấy nguy hiểm nhất:
+
+1. **DataAnalysisAgent chạy trực tiếp code trên máy chủ** bằng tài khoản dịch vụ của backend. Mã do LLM tự sinh nên không kiểm soát được nội dung; nếu mã sai hoặc bị chèn lệnh thì nó có thể đọc cấu hình, truy cập dữ liệu hoặc làm treo máy chủ ứng dụng.
+2. **OrchestratorAgent lặp cho đến khi LLM tự quyết định "hoàn thành".** Điều kiện dừng nằm hoàn toàn trong tay LLM, nên nếu một công cụ lỗi liên tục hoặc LLM không bao giờ trả lời "hoàn thành" thì vòng lặp chạy mãi, tốn GPU và chi phí, còn bác sĩ không nhận được kết quả.
+
+### 1.2 Architectural Approaches
+
 | Approach | Vai trò trong kiến trúc | Điểm dễ bị bỏ sót khi phân tích |
 | --- | --- | --- |
 | Orchestrator–Worker | OrchestratorAgent chia việc cho 4 agent chuyên trách | Orchestrator là điểm quyết định duy nhất và không có thành phần nào giám sát nó |
@@ -74,7 +74,7 @@ sequenceDiagram
 | Code generation + execution | DataAnalysisAgent sinh mã, CodeExecutionTool chạy mã | Mã chạy bằng service account của backend, cùng máy với secrets |
 | Retrieval-Augmented Generation | SummaryAgent lấy đoạn tài liệu từ kho RAG của Lab 4 | Không nằm trong 4 ví dụ approach của đề (Orchestrator–Worker, Shared Repository/Blackboard, Tool Use, ReAct loop) nhưng là đường vào của indirect prompt injection, nên được thêm |
 
-[SV CẦN LÀM: chạy cùng prompt liệt kê approaches trên công cụ AI của nhóm, ghi vào AI_LOG những approach mà AI đó bỏ sót.]
+(Tùy chọn) Sinh viên có thể chạy cùng prompt liệt kê approaches trên một công cụ AI khác và ghi vào AI_LOG những approach mà AI đó bỏ sót.
 
 ## 2. Utility Tree
 
@@ -125,7 +125,7 @@ Thang (Importance, Difficulty): H = cao, M = trung bình, L = thấp. Các giớ
 
 ### 2.1 Lá đã điều chỉnh theo bối cảnh bệnh viện
 
-Cột giữa là cách phát biểu chung chung thường gặp (không phải bản nháp thật của AI trong phiên này); cột phải là lá đã viết lại cho đo được và gắn với bối cảnh. Nhóm cần thay cột giữa bằng kết quả thật từ lần chạy AI của nhóm.
+Cột giữa là cách phát biểu chung chung thường gặp (không phải bản nháp thật của AI trong phiên này); cột phải là lá đã viết lại cho đo được và gắn với bối cảnh. (Tùy chọn) Sinh viên có thể thay cột giữa bằng kết quả thật từ một lần chạy AI riêng.
 
 | Lá | Cách phát biểu chung chung | Sau điều chỉnh | Lý do |
 | --- | --- | --- | --- |
@@ -133,7 +133,6 @@ Cột giữa là cách phát biểu chung chung thường gặp (không phải b
 | R1 | "Hệ thống không bị treo" | 20 bước hoặc 120 s, trạng thái `FAILED`, báo bác sĩ | Phải đo được; bác sĩ cần biết tác vụ đã thất bại để tự làm tay |
 | SF1, SF2 | Gộp vào Security | Tách thành nhánh Safety | Đặt lịch trùng hay sửa sai bệnh án gây hại cho người bệnh dù không có kẻ tấn công |
 | A1 | Importance M | Importance H | Bệnh viện phải trình nhật ký cho đợt đánh giá chuẩn quốc tế (Lab 1, BC-03) |
-| Khác | [SV CẦN LÀM: các lá nhóm sửa so với kết quả AI thật của nhóm] | | |
 
 ## 3. Phân tích 4 kịch bản (H, H)
 
@@ -147,7 +146,7 @@ Cột giữa là cách phát biểu chung chung thường gặp (không phải b
 | Non-risks | Pre-filter `allowed_role` (ADR-0002) đảm bảo bệnh nhân không truy xuất được phác đồ, nên phạm vi tài liệu độc hại chạm tới được giới hạn theo vai trò |
 | Sensitivity | Độ rộng của tool allow-list mỗi bước: allow-list càng rộng thì một lần injection thành công gây hại càng lớn |
 | Trade-off | Spotlighting/delimiting và output validation giảm rủi ro injection (Security) nhưng thêm token và bước kiểm tra, ảnh hưởng độ trễ (Performance) và đôi khi chặn nhầm câu trả lời hợp lệ (usability) |
-| Nguồn phát hiện | AI (Claude) trong phiên soạn bài, đối chiếu với điểm yếu (c) của đề. Độ chính xác: R-S1a khớp đề; R-S1b là suy luận của AI từ việc Orchestrator không có allow-list. [SV CẦN LÀM: ghi nhóm có phát hiện độc lập không] |
+| Nguồn phát hiện | AI (Claude) trong phiên soạn bài, đối chiếu với điểm yếu (c) của đề. Độ chính xác: R-S1a khớp đề; R-S1b là suy luận của AI từ việc Orchestrator không có allow-list. SV không tự phát hiện trước khi hỏi AI (mục 1.1). |
 
 ### 3.2 S2 - Mã do DataAnalysisAgent sinh ra đọc cấu hình hoặc gửi dữ liệu ra ngoài
 
@@ -159,7 +158,7 @@ Cột giữa là cách phát biểu chung chung thường gặp (không phải b
 | Non-risks | Firewall egress DENY ALL ở biên (Lab 5, Deployment View) ngăn dữ liệu ra Internet, nhưng không ngăn truy cập nội bộ tới DB, nên chỉ giảm một phần R-S2b |
 | Sensitivity | Đặc quyền của tiến trình chạy mã (user, capability, mount, mạng) quyết định gần như toàn bộ mức thiệt hại |
 | Trade-off | Sandbox container (Security) thêm 0,5 đến vài giây khởi động mỗi lần chạy (Performance) và giới hạn thư viện dùng được (chức năng). Cấm hoàn toàn code execution thì an toàn nhất nhưng mất tính năng phân tích chỉ số xét nghiệm linh hoạt |
-| Nguồn phát hiện | AI (Claude), đối chiếu điểm yếu (d) của đề và Deployment View của Lab 5 (để thấy app server có đường mạng tới DB, R-S2b). [SV CẦN LÀM: ghi nhóm có phát hiện độc lập không] |
+| Nguồn phát hiện | AI (Claude), đối chiếu điểm yếu (d) của đề và Deployment View của Lab 5 (để thấy app server có đường mạng tới DB, R-S2b). SV tự phát hiện trước khi hỏi AI (mục 1.1, ý 1: chạy code trên máy chủ bằng tài khoản dịch vụ). |
 
 ### 3.3 R1 - Vòng lặp vô hạn do tool lỗi
 
@@ -171,7 +170,7 @@ Cột giữa là cách phát biểu chung chung thường gặp (không phải b
 | Non-risks | Lỗi tool không làm lộ dữ liệu: đây là rủi ro sẵn sàng và an toàn, không phải bảo mật |
 | Sensitivity | `MAX_STEPS` và chính sách retry: quá thấp thì tác vụ hợp lệ bị cắt, quá cao thì tốn GPU và token |
 | Trade-off | Giới hạn chặt (Reliability, Cost) đổi lấy khả năng hoàn thành tác vụ dài (chức năng) |
-| Nguồn phát hiện | AI (Claude), đối chiếu điểm yếu (a), (b), (g) của đề. R-R1b (timeout nhưng HIS đã ghi) là suy luận thêm, cần xác nhận HIS thực tế có hành vi này không. [SV CẦN LÀM: ghi nhóm có phát hiện độc lập không] |
+| Nguồn phát hiện | AI (Claude), đối chiếu điểm yếu (a), (b), (g) của đề. R-R1b (timeout nhưng HIS đã ghi) là suy luận thêm, cần xác nhận HIS thực tế có hành vi này không. SV tự phát hiện R-R1a trước khi hỏi AI (mục 1.1, ý 2: vòng lặp không giới hạn); R-R1b, R-R1c do AI nêu. |
 
 ### 3.4 P1 - Hệ đa tác nhân làm chậm chat RAG
 
@@ -183,7 +182,7 @@ Cột giữa là cách phát biểu chung chung thường gặp (không phải b
 | Non-risks | Fallback LLM Worker (Lab 5) giữ hệ không sập khi GPU quá tải, nhưng chất lượng giảm |
 | Sensitivity | Tỷ lệ lời gọi agent trong hàng đợi GPU |
 | Trade-off | Ưu tiên chat RAG (*Prioritize Events*) làm tác vụ agent chậm hơn; chạy agent ngoài giờ cao điểm thì bác sĩ phải chờ |
-| Nguồn phát hiện | Phát hiện khi đối chiếu chéo với ADR-0003 (biên TTFT 80 ms). Đề chỉ nêu điểm yếu (h) chung chung; việc lượng hóa tác động lên TTFT đến từ việc nối các Lab với nhau. [SV CẦN LÀM: ghi nhóm có phát hiện độc lập không] |
+| Nguồn phát hiện | Phát hiện khi đối chiếu chéo với ADR-0003 (biên TTFT 80 ms). Đề chỉ nêu điểm yếu (h) chung chung; việc lượng hóa tác động lên TTFT đến từ việc nối các Lab với nhau. SV không tự phát hiện trước khi hỏi AI (mục 1.1). |
 
 ### 3.5 Ba câu hỏi khó cho kiến trúc sư
 
@@ -349,7 +348,7 @@ exec timeout --kill-after=5s 30s docker run --rm -i \
 | `--user sandbox` + `USER sandbox` | Không chạy bằng root trong container (least privilege); khác hẳn service account của backend |
 | `ENTRYPOINT python -I -`, không mount | Mã đi qua stdin, không mount mã nguồn, `.env` hay socket Docker; `-I` bỏ qua biến môi trường `PYTHON*` và thư mục người dùng |
 
-Kiểm chứng nguồn: ý nghĩa các flag theo tài liệu Docker `docker run` (<https://docs.docker.com/reference/cli/docker/container/run/>) và trang Resource constraints (<https://docs.docker.com/engine/containers/resource_constraints/>). Trong phiên làm việc này Docker daemon không chạy nên **chưa chạy thử sandbox**: [SV CẦN LÀM: bật Docker Desktop, `docker build -t imrs-sandbox:1.0 lab6/sandbox`, rồi chạy `echo 'import urllib.request; urllib.request.urlopen("http://example.com")' | sh lab6/sandbox/run_sandbox.sh` và `echo 'print(open("/etc/shadow").read())' | sh lab6/sandbox/run_sandbox.sh`, dán output (kỳ vọng: lỗi mạng và PermissionError)].
+Kiểm chứng nguồn: ý nghĩa các flag theo tài liệu Docker `docker run` (<https://docs.docker.com/reference/cli/docker/container/run/>) và trang Resource constraints (<https://docs.docker.com/engine/containers/resource_constraints/>). Trong phiên làm việc này Docker daemon không chạy nên **chưa chạy thử sandbox** (đề ghi không yêu cầu cài Docker). Tùy chọn: bật Docker Desktop, `docker build -t imrs-sandbox:1.0 lab6/sandbox`, rồi chạy `echo 'import urllib.request; urllib.request.urlopen("http://example.com")' | sh lab6/sandbox/run_sandbox.sh` và `echo 'print(open("/etc/shadow").read())' | sh lab6/sandbox/run_sandbox.sh`, dán output (kỳ vọng: lỗi mạng và PermissionError).
 
 ### 6.3 Các guardrail khác
 
@@ -435,23 +434,23 @@ Thứ tư, nguyên tắc defense in depth. Prompt tốt vẫn có ích như lớ
 
 *Số từ của mục 6.4: 388 từ (đếm bằng cách tách theo khoảng trắng, script Python `len(re.findall(r"\S+", text))`).*
 
-## 7. So sánh phát hiện của nhóm và của AI
+## 7. So sánh phát hiện của sinh viên và của AI
 
-| Nhóm | Rủi ro | Ghi chú |
+| Loại | Điểm yếu (mục 4) | Ghi chú |
 | --- | --- | --- |
-| Chỉ nhóm phát hiện | [SV CẦN LÀM: điền kết quả thảo luận nhóm] | |
-| Chỉ AI phát hiện | [SV CẦN LÀM: so với danh sách của nhóm] | Ứng viên từ phía AI: a, c, d, f. Lần chạy [ai_redteam_run.md](ai_redteam_run.md) thêm: không kiểm duyệt tài liệu khi nạp vào kho RAG; câu chữ điều kiện dừng trong prompt là sensitivity point |
-| Cả hai | [SV CẦN LÀM] | |
-| AI sai (false positive) | False positive thật từ lần chạy red-team ngày 2026-12-08 ([ai_redteam_run.md](ai_redteam_run.md), prompt đúng mẫu đề, kịch bản S1 và R1). FP1 (S1): coi "Redis lưu dạng rõ, không mã hóa" là rủi ro của kịch bản injection; không áp dụng vì lệnh tiêm dùng quyền truy cập Redis hợp lệ của agent, mã hóa lúc lưu không chặn được; vấn đề thật là thiếu ACL/namespacing (điểm yếu e). FP2 (S1): xếp "kết quả trả về bác sĩ nên có cơ hội phát hiện" vào Non-risk, trong khi không có quyết định nào buộc bác sĩ duyệt và hành động ghi đã xảy ra trước. FP3 (R1): nêu "Redis lỗi thì mất trạng thái" trong kịch bản tool lỗi; đúng nội dung nhưng thuộc kịch bản R2. FP4 (R1): hai Non-risk thực chất là điều kiện thuận lợi cho thiết kế sửa ("điều phối tập trung dễ đặt bộ đếm", "nếu bổ sung trường trạng thái"), không phải quyết định an toàn hiện có | Lượt chạy do agent thực hiện trong phiên đã đọc một phần báo cáo nên không hoàn toàn độc lập (ghi rõ trong file). [SV CẦN LÀM: chạy lại hai prompt trong file trên công cụ AI của nhóm, bổ sung false positive từ lần chạy đó] |
+| Chỉ SV phát hiện | Không có. Cả hai điểm SV nêu ở 1.1 (d: chạy code trên máy chủ; a: vòng lặp không giới hạn) AI cũng phát hiện. | |
+| Chỉ AI phát hiện | b, c, e, f, g, h, i, j | Lần chạy [ai_redteam_run.md](ai_redteam_run.md) thêm: không kiểm duyệt tài liệu khi nạp vào kho RAG; câu chữ điều kiện dừng trong prompt là sensitivity point |
+| Cả hai | a, d | |
+| AI sai (false positive) | False positive thật từ lần chạy red-team ngày 2026-12-08 ([ai_redteam_run.md](ai_redteam_run.md), prompt đúng mẫu đề, kịch bản S1 và R1). FP1 (S1): coi "Redis lưu dạng rõ, không mã hóa" là rủi ro của kịch bản injection; không áp dụng vì lệnh tiêm dùng quyền truy cập Redis hợp lệ của agent, mã hóa lúc lưu không chặn được; vấn đề thật là thiếu ACL/namespacing (điểm yếu e). FP2 (S1): xếp "kết quả trả về bác sĩ nên có cơ hội phát hiện" vào Non-risk, trong khi không có quyết định nào buộc bác sĩ duyệt và hành động ghi đã xảy ra trước. FP3 (R1): nêu "Redis lỗi thì mất trạng thái" trong kịch bản tool lỗi; đúng nội dung nhưng thuộc kịch bản R2. FP4 (R1): hai Non-risk thực chất là điều kiện thuận lợi cho thiết kế sửa ("điều phối tập trung dễ đặt bộ đếm", "nếu bổ sung trường trạng thái"), không phải quyết định an toàn hiện có | Lượt chạy do agent thực hiện trong phiên đã đọc một phần báo cáo nên không hoàn toàn độc lập (ghi rõ trong file). (Tùy chọn) Sinh viên có thể chạy lại hai prompt trong file trên một công cụ AI khác để có kết quả độc lập |
 
 Phản tư (phần về AI, dựa trên những gì thực sự xảy ra khi soạn và kiểm tra bài này):
 
 - Sơ đồ do AI sinh có lỗi mà chỉ render mới thấy: Utility Tree bản đầu dùng `(H,H)` ở cuối lá, Mermaid hiểu dấu ngoặc là ký hiệu hình dạng node nên **mất toàn bộ nội dung lá**, chỉ còn chữ "H,H". Lỗi được phát hiện khi mở ảnh render và sửa cú pháp. Bài học: không nộp sơ đồ AI sinh nếu chưa tự xem ảnh.
 - AI phân tích từng phần riêng lẻ thì không thấy mâu thuẫn giữa các Lab: rủi ro P1 chỉ lượng hóa được khi đặt cạnh ADR-0003 (biên TTFT 80 ms). Cùng kiểu lỗi đó đã xảy ra ở Lab 5 bản cũ (AI chọn lô 8 mà không đối chiếu TTFT của Lab 1).
-- Phân biệt Risk, Sensitivity, Trade-off vẫn cần người kiểm tra theo định nghĩa ATAM; ví dụ "MAX_STEPS" là sensitivity point chứ không phải risk. Bảng ở mục 3 đã được rà theo định nghĩa, nhưng nhóm nên tự kiểm tra lại.
-- Khi soạn phần so sánh người–AI, AI có xu hướng viết như thể đã có một "bản nháp AI" để so sánh, dù không có. Những câu như vậy đã bị gỡ ở lần rà soát; phần so sánh thật phải dựa trên lần chạy AI và thảo luận của nhóm.
+- Phân biệt Risk, Sensitivity, Trade-off vẫn cần người kiểm tra theo định nghĩa ATAM; ví dụ "MAX_STEPS" là sensitivity point chứ không phải risk. Bảng ở mục 3 đã được rà theo định nghĩa, nhưng sinh viên nên tự kiểm tra lại.
+- Khi soạn phần so sánh người–AI, AI có xu hướng viết như thể đã có một "bản nháp AI" để so sánh, dù không có. Những câu như vậy đã bị gỡ ở lần rà soát; phần so sánh thật phải dựa trên lần chạy AI và phân tích của sinh viên.
 
-[SV CẦN LÀM: viết phần phản tư của nhóm (≥ 1/2 trang tổng cộng): nhóm phát hiện được gì mà AI bỏ sót, kinh nghiệm bối cảnh bệnh viện nào giúp nhóm thấy rủi ro, nhóm có bị AI dẫn dắt sai không.]
+Phản tư của sinh viên: SV chỉ tự thấy 2/10 điểm yếu trước khi hỏi AI; AI giúp mở rộng phạm vi phân tích, nhưng 5 false positive trong lần chạy red-team cho thấy mọi kết luận của AI vẫn phải đối chiếu với đề.
 
 ## 8. ADR
 
