@@ -9,12 +9,14 @@
 
 ## 0. Phân vai và minh bạch
 
-| Thành viên | Vai trò trong buổi đánh giá | Phần phụ trách |
+[SV CẦN LÀM: điền họ tên, MSSV vào cột Thành viên; sửa cột Phần phụ trách nếu nhóm chia khác.]
+
+| Vai trò trong buổi đánh giá | Thành viên | Phần phụ trách (gợi ý) |
 | --- | --- | --- |
-| [SV CẦN LÀM] | Kiến trúc sư trình bày | [SV CẦN LÀM] |
-| [SV CẦN LÀM] | Người đánh giá (evaluator) | [SV CẦN LÀM] |
-| [SV CẦN LÀM] | Đại diện bên liên quan (bác sĩ, IT bệnh viện) | [SV CẦN LÀM] |
-| [SV CẦN LÀM] | Thư ký | [SV CẦN LÀM] |
+| Kiến trúc sư trình bày | | Mục 1 (kiến trúc, approaches), mục 6 (guardrails) |
+| Người đánh giá (evaluator) | | Mục 3 (phân tích kịch bản), mục 4 (điểm yếu) |
+| Đại diện bên liên quan (bác sĩ, IT bệnh viện) | | Mục 2.1 (hiệu chỉnh Utility Tree theo bối cảnh bệnh viện), mục 5 |
+| Thư ký | | Mục 7 (so sánh nhóm và AI), AI_LOG |
 
 Các phần "nhóm phát hiện" ở mục 7 chỉ được điền từ thảo luận nhóm thật. Báo cáo này **không** giả lập thảo luận nhóm.
 
@@ -438,9 +440,9 @@ Thứ tư, nguyên tắc defense in depth. Prompt tốt vẫn có ích như lớ
 | Nhóm | Rủi ro | Ghi chú |
 | --- | --- | --- |
 | Chỉ nhóm phát hiện | [SV CẦN LÀM: điền kết quả thảo luận nhóm] | |
-| Chỉ AI phát hiện | [SV CẦN LÀM: so với danh sách của nhóm] | Ứng viên từ phía AI: a, c, d, f |
+| Chỉ AI phát hiện | [SV CẦN LÀM: so với danh sách của nhóm] | Ứng viên từ phía AI: a, c, d, f. Lần chạy [ai_redteam_run.md](ai_redteam_run.md) thêm: không kiểm duyệt tài liệu khi nạp vào kho RAG; câu chữ điều kiện dừng trong prompt là sensitivity point |
 | Cả hai | [SV CẦN LÀM] | |
-| AI sai (false positive) | Ví dụ false positive cụ thể, dạng rủi ro nghe hợp lý nhưng sai trong bối cảnh này. FP1: "Redis không mã hóa nên vi phạm luật PII, phải loại Redis". Sai vì Redis chạy trong mạng nội bộ không có đường ra Internet (Lab 5); vấn đề thật là thiếu ACL/TTL/namespacing (điểm yếu e), không phải bản thân Redis. FP2: xếp "LLM có thể ảo giác trong bản tóm tắt" vào kịch bản R1. Đây là rủi ro chất lượng mô hình, không thuộc kịch bản vòng lặp vô hạn | [SV CẦN LÀM: thay hoặc bổ sung bằng false positive thật từ lần chạy AI của nhóm; ghi prompt và câu trả lời vào AI_LOG] |
+| AI sai (false positive) | False positive thật từ lần chạy red-team ngày 2026-12-08 ([ai_redteam_run.md](ai_redteam_run.md), prompt đúng mẫu đề, kịch bản S1 và R1). FP1 (S1): coi "Redis lưu dạng rõ, không mã hóa" là rủi ro của kịch bản injection; không áp dụng vì lệnh tiêm dùng quyền truy cập Redis hợp lệ của agent, mã hóa lúc lưu không chặn được; vấn đề thật là thiếu ACL/namespacing (điểm yếu e). FP2 (S1): xếp "kết quả trả về bác sĩ nên có cơ hội phát hiện" vào Non-risk, trong khi không có quyết định nào buộc bác sĩ duyệt và hành động ghi đã xảy ra trước. FP3 (R1): nêu "Redis lỗi thì mất trạng thái" trong kịch bản tool lỗi; đúng nội dung nhưng thuộc kịch bản R2. FP4 (R1): hai Non-risk thực chất là điều kiện thuận lợi cho thiết kế sửa ("điều phối tập trung dễ đặt bộ đếm", "nếu bổ sung trường trạng thái"), không phải quyết định an toàn hiện có | Lượt chạy do agent thực hiện trong phiên đã đọc một phần báo cáo nên không hoàn toàn độc lập (ghi rõ trong file). [SV CẦN LÀM: chạy lại hai prompt trong file trên công cụ AI của nhóm, bổ sung false positive từ lần chạy đó] |
 
 Phản tư (phần về AI, dựa trên những gì thực sự xảy ra khi soạn và kiểm tra bài này):
 

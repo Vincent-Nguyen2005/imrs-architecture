@@ -187,3 +187,24 @@ Mỗi ảnh được mở bằng Edge headless (chụp màn hình SVG ở 100%) 
 Nguyên nhân chữ bị cắt: Mermaid đo độ rộng chữ bằng phông của máy render rồi ghi cố định vào SVG; xem trên máy có phông khác thì chữ tràn khung. Đã thêm `docs/src/mermaid-config.json` (phông Arial, Linux có Liberation Sans cùng số đo) và ghi lệnh `mmdc -c docs/src/mermaid-config.json` vào README.
 
 Kiểm kê sau khi sửa (script quét mọi file `.md`): 0 khối `mermaid`, không file nào hiển thị một ảnh hai lần, 0 ảnh không được dùng, 0 link tương đối hỏng. Mã sơ đồ trong 16 khối của các file `.md` trùng khớp từng ký tự với file `.puml`/`.mmd` tương ứng.
+
+## 7. Hoàn thiện Lab 7 (phiên D)
+
+Ngày 2026-12-08, Claude Code (VS Code), theo hai prompt "Hoàn thiện Lab 7" và "Hoàn tất trước khi nộp" do SV cung cấp.
+
+Đã làm:
+
+- Đưa repo lên GitHub (`Vincent-Nguyen2005/imrs-architecture`, nhánh `main`), commit nối tiếp commit khởi tạo có sẵn, không force-push.
+- 8 sơ đồ PlantUML xuất SVG; 9 sơ đồ Mermaid xuất lại với phông cố định; sửa nhãn đè ở luồng RAG và chữ bị cắt ở 4 sơ đồ (mục 6.2).
+- SAD: bảng chi phí ước tính tách giả định G1–G6 (tổng 12.880 USD, chờ SV xác nhận); mục 8.5 Docs-as-code.
+- Lab 6: lần chạy red-team bằng prompt đúng mẫu đề cho S1, R1 (`lab6/ai_redteam_run.md`), 5 false positive thật thay cho ví dụ minh họa ở mục 7; bảng phân vai dạng chỉ điền tên.
+- `docs/PEER_REVIEW_GUIDE.md`, `docs/PEER_REVIEW_REQUEST.txt`, `docs/SV_CHECKLIST.md` (tổng khoảng 6 giờ 40 phút việc SV còn phải làm).
+- Đẩy nhánh `demo/adr-missing-consequences` (ADR-0007 thiếu `## Consequences`, chỉ có trên nhánh demo) và nhánh `review-base` (trỏ commit khởi tạo, dùng làm base cho PR review để mọi dòng đều bình luận được).
+
+Chưa làm được và lý do:
+
+- **Chưa có PR và lần chạy đỏ/xanh**: `gh` chưa đăng nhập trên máy, nên agent không mở PR và không đọc được kết quả Actions. Agent không ghi "workflow đã chạy xanh" khi chưa thấy kết quả.
+- **Chưa có ảnh CI**: repo thực tế để private (trang repo trả 404 khi chưa đăng nhập), trình duyệt headless không xem được trang Actions. Không chèn ảnh thay thế.
+- **Phụ lục B (peer review)** vẫn trống: chưa có bình luận thật.
+
+Link: repo <https://github.com/Vincent-Nguyen2005/imrs-architecture>. Link PR demo, PR review, lần chạy đỏ, lần chạy xanh: [SV CẦN LÀM: điền sau khi mở PR].

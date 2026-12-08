@@ -4,8 +4,8 @@ Cảm ơn nhóm đã nhận review. Tài liệu này giúp nhóm review biết c
 
 ## 1. Liên kết
 
-- Repo (công khai): <https://github.com/Vincent-Nguyen2005/imrs-architecture>
-- Pull Request để bình luận: [SV CẦN LÀM: link PR]
+- Repo: <https://github.com/Vincent-Nguyen2005/imrs-architecture>. Repo đang để riêng tư (private): nhóm tác giả phải mời tài khoản GitHub của nhóm review làm collaborator (Settings → Collaborators → Add people) thì mới xem và bình luận được.
+- Pull Request để bình luận: [SV CẦN LÀM: link PR review]. PR này so sánh toàn bộ repo với commit khởi tạo, nên **mọi dòng** của SAD, ADR và báo cáo Lab đều nằm trong tab Files changed và bình luận trực tiếp được. PR chỉ dùng để review, không merge.
 - Tài liệu chính: [docs/SAD.md](SAD.md) (arc42, 12 mục + Executive Summary + Phụ lục A, B)
 - ADR: thư mục [adr/](../adr/)
 - Báo cáo nguồn: `lab1/` đến `lab6/`
@@ -26,7 +26,7 @@ Cảm ơn nhóm đã nhận review. Tài liệu này giúp nhóm review biết c
 1. Mở Pull Request ở mục 1, chọn tab **Files changed**.
 2. Rê chuột vào dòng muốn góp ý, bấm dấu **+** màu xanh bên trái, viết bình luận, chọn **Add a review comment** (hoặc **Start a review** nếu muốn gửi nhiều bình luận một lần).
 3. Khi xong, bấm **Review changes** (góc phải trên) → **Comment** → **Submit review**.
-4. Nếu dòng cần góp ý không nằm trong PR (ví dụ một câu trong `docs/SAD.md`), bình luận ở tab **Conversation** và ghi rõ tên file, số mục, câu trích.
+4. Muốn góp ý chung cho cả tài liệu (không gắn vào dòng nào), bình luận ở tab **Conversation** và ghi rõ tên file, số mục.
 
 Yêu cầu:
 

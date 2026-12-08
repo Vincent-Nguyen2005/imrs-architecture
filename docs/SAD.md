@@ -30,15 +30,29 @@
 
 <!-- Rà soát (AI): phiên D thay dòng [SV CẦN LÀM] bằng bảng ước tính. Mọi con số là giả định của nhóm, chưa có báo giá; không trích giá sản phẩm cụ thể. -->
 
-Bảng dưới là **ước tính của nhóm**, chưa phải báo giá. [SV xác nhận: thay từng dòng bằng báo giá/đơn giá thực tế và ghi nguồn, ngày lấy giá.]
+Bảng dưới là **ước tính của nhóm**, chưa phải báo giá. Phần A là các giả định, mỗi dòng một con số: nhóm chỉ cần sửa cột "Giá trị", rồi tính lại phần B theo công thức ghi ở cột "Cách tính". [SV xác nhận: thay từng giá trị bằng báo giá/đơn giá thực tế và ghi nguồn, ngày lấy giá.]
 
-| Hạng mục | Ước tính (USD) | Giả định |
+Phần A. Giả định (sửa tại đây):
+
+| Mã | Giả định | Giá trị | Ghi chú |
+| --- | --- | --- | --- |
+| G1 | Số người triển khai | 3 người | [SV xác nhận] |
+| G2 | Số tháng | 4 tháng | Theo BC-02 |
+| G3 | Đơn giá nhân công | 750 USD/người/tháng | Đơn giá giả định. [SV xác nhận] |
+| G4 | Phần cứng bổ sung (RAM nút ứng dụng cho Fallback LLM chạy CPU, Redis, RabbitMQ; SSD cho Qdrant, PostgreSQL, sao lưu) | 1.000 USD | Không mua GPU (TC-02). [SV xác nhận] |
+| G5 | Kiểm thử (xâm nhập ngắn hạn, chặn egress, chaos test tắt GPU, thời gian bác sĩ thí điểm tháng 4) | 1.500 USD | [SV xác nhận] |
+| G6 | Tỷ lệ dự phòng | 12% | Trong khoảng 10–15%. [SV xác nhận] |
+
+Phần B. Kết quả (tính từ phần A):
+
+| Hạng mục | Cách tính | Ước tính (USD) |
 | --- | --- | --- |
-| Phần cứng bổ sung (RAM, ổ đĩa máy chủ ứng dụng; GPU đã có sẵn) | 1.000 | Thêm RAM cho nút ứng dụng (Fallback LLM chạy CPU, Redis, RabbitMQ) và ổ SSD cho Qdrant, PostgreSQL và bản sao lưu. Không mua GPU (TC-02). [SV xác nhận] |
-| Nhân công triển khai | 9.000 | 3 người × 4 tháng × 750 USD/người/tháng (đơn giá giả định). [SV xác nhận] |
-| Kiểm thử bảo mật, hiệu năng, kiểm thử lâm sàng | 1.500 | Thuê kiểm thử xâm nhập ngắn hạn, kiểm thử chặn egress, chaos test tắt GPU, thời gian nhóm bác sĩ thí điểm ở tháng 4. [SV xác nhận] |
-| Dự phòng (12%) | 1.380 | 12% × 11.500 USD (trong khoảng 10–15%). [SV xác nhận] |
-| **Tổng** | **12.880** | Thấp hơn trần 15.000 USD khoảng 2.120 USD (14%) |
+| Phần cứng bổ sung | G4 | 1.000 |
+| Nhân công triển khai | G1 × G2 × G3 | 9.000 |
+| Kiểm thử bảo mật, hiệu năng, lâm sàng | G5 | 1.500 |
+| Cộng trước dự phòng | Tổng 3 dòng trên | 11.500 |
+| Dự phòng | G6 × 11.500 | 1.380 |
+| **Tổng** | | **12.880** (thấp hơn trần 15.000 USD khoảng 2.120 USD, 14%) |
 
 Theo ước tính này, dự án nằm trong ngân sách. Nếu báo giá thật làm tổng vượt 15.000 USD, đề xuất cắt phạm vi thay vì vượt trần: lùi DataAnalysisAgent (Lab 6) sang giai đoạn sau, hoặc giảm nhân công xuống 2 người và kéo dài kiểm thử lâm sàng.
 
@@ -224,7 +238,7 @@ Minh chứng đỏ rồi xanh: Pull Request demo thêm `adr/0007-demo-thieu-cons
 - Lần chạy xanh (sau khi thêm `## Consequences`): [SV CẦN LÀM: link run]
 - Lần chạy xanh trên `main`: [SV CẦN LÀM: link run]
 
-[SV CẦN LÀM: chèn ảnh ci_fail.png, ci_pass.png]
+[SV CẦN LÀM: chèn ảnh ci_fail.png, ci_pass.png] <!-- Rà soát (AI): phiên D không chụp tự động được vì repo để private, trình duyệt headless chưa đăng nhập chỉ thấy trang 404. Không chèn ảnh thay thế. SV tự chụp trang chi tiết job (thấy tên repo, workflow "Docs Quality Check", bước "Kiểm tra cấu trúc ADR" đỏ/xanh), lưu thành docs/images/ci_fail.png và docs/images/ci_pass.png rồi nhúng vào đây. -->
 
 ## 9. Architecture Decisions
 
