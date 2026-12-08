@@ -233,12 +233,16 @@ SAD, ADR và các báo cáo Lab nằm trong Git cùng mã nguồn. Mỗi lần p
 
 Minh chứng đỏ rồi xanh: Pull Request demo thêm `adr/0007-demo-thieu-consequences.md` thiếu `## Consequences`. PR này không merge vào `main`.
 
-- Pull Request: [SV CẦN LÀM: link PR]
-- Lần chạy đỏ (thiếu `## Consequences`): [SV CẦN LÀM: link run]
-- Lần chạy xanh (sau khi thêm `## Consequences`): [SV CẦN LÀM: link run]
-- Lần chạy xanh trên `main`: [SV CẦN LÀM: link run]
+- Pull Request demo: <https://github.com/Vincent-Nguyen2005/imrs-architecture/pull/1>
+- Lần chạy đỏ (thiếu `## Consequences`, kết luận `failure`, annotation `adr/0007-demo-thieu-consequences.md: Thiếu mục ## Consequences`): <https://github.com/Vincent-Nguyen2005/imrs-architecture/actions/runs/48095255202>
+- Lần chạy xanh (sau commit "Sửa ADR demo: thêm Consequences", kết luận `success`): <https://github.com/Vincent-Nguyen2005/imrs-architecture/actions/runs/48095578178>
+- Lần chạy xanh trên `main` (commit `36ed9bf`): <https://github.com/Vincent-Nguyen2005/imrs-architecture/actions/runs/48095124533>
 
-[SV CẦN LÀM: chèn ảnh ci_fail.png, ci_pass.png] <!-- Rà soát (AI): phiên D không chụp tự động được vì repo để private, trình duyệt headless chưa đăng nhập chỉ thấy trang 404. Không chèn ảnh thay thế. SV tự chụp trang chi tiết job (thấy tên repo, workflow "Docs Quality Check", bước "Kiểm tra cấu trúc ADR" đỏ/xanh), lưu thành docs/images/ci_fail.png và docs/images/ci_pass.png rồi nhúng vào đây. -->
+![CI đỏ: ADR-0007 thiếu mục Consequences](images/ci_fail.png)
+
+![CI xanh: sau khi thêm mục Consequences](images/ci_pass.png)
+
+Ảnh chụp tự động bằng trình duyệt headless (Microsoft Edge) từ trang Actions công khai, ngày 2026-12-08, cửa sổ 1400×900. Ảnh là trang Summary của từng lần chạy: thấy tên repo, workflow `Docs Quality Check`, trạng thái Failure/Success và annotation lỗi. Khách chưa đăng nhập không xem được log từng bước, nên dòng lỗi được thể hiện qua annotation do bước "Kiểm tra cấu trúc ADR" ghi ra (`::error file=...::Thiếu mục ## Consequences`).
 
 ## 9. Architecture Decisions
 
@@ -324,11 +328,9 @@ Checklist chạy ngày 2026-12-08 (Claude rà soát SAD này và các Lab nguồ
 
 ## Phụ lục B. Peer review
 
-[SV CẦN LÀM: mời nhóm khác review, cần ≥ 5 bình luận. Không được tự điền thay nhóm khác.]
+Chưa có peer review tại thời điểm nộp (bài cá nhân). PR review vẫn mở để bổ sung: <https://github.com/Vincent-Nguyen2005/imrs-architecture/pull/2>
 
-Mẫu bình luận gửi nhóm review:
-
-| # | Người review (nhóm) | Mục SAD | Bình luận | Loại (lỗi / đề xuất / câu hỏi) | Phản hồi của nhóm | Trạng thái |
+| # | Người review | Mục SAD | Bình luận | Loại (lỗi / đề xuất / câu hỏi) | Phản hồi của sinh viên | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | | | | | | |
 | 2 | | | | | | |
@@ -340,4 +342,4 @@ Lỗi peer phát hiện mà AI review bỏ sót:
 
 | # | Lỗi | Vì sao AI bỏ sót | Đã sửa ở đâu |
 | --- | --- | --- | --- |
-| 1 | [SV CẦN LÀM] | | |
+| 1 | (chưa có) | | |

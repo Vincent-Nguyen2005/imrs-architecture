@@ -1,11 +1,11 @@
 # Hướng dẫn peer review SAD IMRS (Lab 7)
 
-Cảm ơn nhóm đã nhận review. Tài liệu này giúp nhóm review biết cần đọc gì, kiểm tra gì và bình luận ở đâu.
+Cảm ơn bạn đã nhận review. Tài liệu này giúp người review biết cần đọc gì, kiểm tra gì và bình luận ở đâu.
 
 ## 1. Liên kết
 
-- Repo: <https://github.com/Vincent-Nguyen2005/imrs-architecture>. Repo đang để riêng tư (private): nhóm tác giả phải mời tài khoản GitHub của nhóm review làm collaborator (Settings → Collaborators → Add people) thì mới xem và bình luận được.
-- Pull Request để bình luận: [SV CẦN LÀM: link PR review]. PR này so sánh toàn bộ repo với commit khởi tạo, nên **mọi dòng** của SAD, ADR và báo cáo Lab đều nằm trong tab Files changed và bình luận trực tiếp được. PR chỉ dùng để review, không merge.
+- Repo (công khai): <https://github.com/Vincent-Nguyen2005/imrs-architecture>
+- Pull Request để bình luận: <https://github.com/Vincent-Nguyen2005/imrs-architecture/pull/2>. PR này so sánh toàn bộ repo với commit khởi tạo, nên **mọi dòng** của SAD, ADR và báo cáo Lab đều nằm trong tab Files changed và bình luận trực tiếp được. PR chỉ dùng để review, không merge.
 - Tài liệu chính: [docs/SAD.md](SAD.md) (arc42, 12 mục + Executive Summary + Phụ lục A, B)
 - ADR: thư mục [adr/](../adr/)
 - Báo cáo nguồn: `lab1/` đến `lab6/`
@@ -32,7 +32,7 @@ Yêu cầu:
 
 - Tối thiểu **5 bình luận có giá trị** (chỉ ra vấn đề cụ thể, không chỉ "tốt", "ok").
 - Đầu mỗi bình luận ghi **loại**: `[Lỗi]`, `[Đề xuất]` hoặc `[Câu hỏi]`.
-- Ghi tên nhóm review ở bình luận đầu tiên.
+- Ghi tên người review ở bình luận đầu tiên.
 
 Ví dụ định dạng (không phải bình luận thật):
 
@@ -40,4 +40,4 @@ Ví dụ định dạng (không phải bình luận thật):
 [Lỗi] Mục 6.2: tên "TranscriptionWorker" trong sơ đồ khác với tên ở mục 5.
 ```
 
-Nhóm tác giả sẽ trả lời từng bình luận và ghi kết quả vào Phụ lục B của SAD.
+Tác giả sẽ trả lời từng bình luận và ghi kết quả vào Phụ lục B của SAD.

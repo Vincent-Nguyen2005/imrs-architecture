@@ -207,4 +207,25 @@ Chưa làm được và lý do:
 - **Chưa có ảnh CI**: repo thực tế để private (trang repo trả 404 khi chưa đăng nhập), trình duyệt headless không xem được trang Actions. Không chèn ảnh thay thế.
 - **Phụ lục B (peer review)** vẫn trống: chưa có bình luận thật.
 
-Link: repo <https://github.com/Vincent-Nguyen2005/imrs-architecture>. Link PR demo, PR review, lần chạy đỏ, lần chạy xanh: [SV CẦN LÀM: điền sau khi mở PR].
+Link: repo <https://github.com/Vincent-Nguyen2005/imrs-architecture>. Link PR demo, PR review, lần chạy đỏ, lần chạy xanh: xem mục 8.
+
+## 8. Phiên D – hoàn tất bài cá nhân
+
+Ngày 2026-12-08. SV xác nhận bài làm cá nhân, `gh` đã đăng nhập, repo chuyển sang public.
+
+Đã làm:
+
+- Chuyển bài sang dạng cá nhân: bỏ bảng phân vai Lab 6, đổi "nhóm" thành "sinh viên" ở chỗ nói về người làm bài (không đổi trích dẫn đề và đội phát triển giả định trong bảng chi phí).
+- Đưa phần SV tự viết vào bài, chỉ chép nguyên văn: Lab 4 mục 2.6; 1 hệ quả tiêu cực "(SV phân tích)" ở ADR-0001 và ADR-0002; Lab 6 mục 1.1 (nhận định trước khi hỏi AI) và câu phản tư. Bảng mục 7 Lab 6: Chỉ SV = không có; Cả hai = a, d; Chỉ AI = b, c, e, f, g, h, i, j; giữ 5 false positive thật.
+- Demo workflow đỏ → xanh qua PR, chụp ảnh trang Actions công khai, nhúng vào SAD mục 8.5.
+- Mở PR review (base `review-base`). Phụ lục B ghi trung thực "chưa có peer review tại thời điểm nộp"; không tạo bình luận.
+- `docs/SV_CHECKLIST.md` còn 3 việc bắt buộc (khoảng 30 phút).
+
+| Mục | Link |
+| --- | --- |
+| Repo | <https://github.com/Vincent-Nguyen2005/imrs-architecture> |
+| PR demo (không merge) | <https://github.com/Vincent-Nguyen2005/imrs-architecture/pull/1> |
+| Run đỏ (`failure`, "Thiếu mục ## Consequences") | <https://github.com/Vincent-Nguyen2005/imrs-architecture/actions/runs/48095255202> |
+| Run xanh trên PR demo (`success`) | <https://github.com/Vincent-Nguyen2005/imrs-architecture/actions/runs/48095578178> |
+| Run xanh trên `main` (commit `36ed9bf`) | <https://github.com/Vincent-Nguyen2005/imrs-architecture/actions/runs/48095124533> |
+| PR review (không merge) | <https://github.com/Vincent-Nguyen2005/imrs-architecture/pull/2> |

@@ -1,9 +1,8 @@
-Chào nhóm, nhóm mình nhờ nhóm bạn peer review tài liệu kiến trúc (SAD) Lab 7 của dự án IMRS nhé.
+Chào bạn, mình nhờ bạn peer review giúp tài liệu kiến trúc (SAD) Lab 7 của mình (dự án IMRS) nhé.
 
-- PR để review: <DÁN LINK PR REVIEW>
+- PR để review: https://github.com/Vincent-Nguyen2005/imrs-architecture/pull/2
 - Hướng dẫn và checklist: https://github.com/Vincent-Nguyen2005/imrs-architecture/blob/main/docs/PEER_REVIEW_GUIDE.md
-- Repo đang để riêng tư: gửi giúp mình tên tài khoản GitHub của các bạn để mình mời vào repo.
 
 Cách làm: mở PR, vào tab "Files changed", bấm dấu + cạnh dòng muốn góp ý và viết bình luận. Cần ít nhất 5 bình luận gắn vào dòng cụ thể (ưu tiên docs/SAD.md), đầu mỗi bình luận ghi loại [Lỗi], [Đề xuất] hoặc [Câu hỏi]. Xong bấm "Review changes" > "Comment" > "Submit review".
 
-Hạn chót: <NGÀY GIỜ>. Cảm ơn nhóm nhiều!
+Hạn chót: <NGÀY GIỜ>. Cảm ơn bạn nhiều!
