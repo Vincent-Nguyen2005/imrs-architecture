@@ -1,7 +1,7 @@
 # LAB 1 - ELICITING ARCHITECTURAL DRIVERS & WRITING CONCRETE ASR SCENARIOS
 
 - Môn học: CMU-SE 403 - Kiến trúc và Thiết kế phần mềm
-- Sinh viên: [SV CẦN LÀM: họ tên, MSSV]
+- Sinh viên: Nguyễn Văn Huy – MSSV 1030
 - Hệ thống: Intelligent Medical Record System (IMRS)
 
 <!-- Rà soát: bản cũ chỉ có 2 ràng buộc kỹ thuật, thiếu "không có đường ra Internet", thiếu cột Loại/Nguồn/Hệ quả kiến trúc, xếp PII vào Business mà không giải thích → đã bổ sung bảng 5 cột và tách PII thành 2 dòng. -->

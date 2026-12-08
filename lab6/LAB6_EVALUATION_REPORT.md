@@ -1,7 +1,7 @@
 # LAB 6 - ĐÁNH GIÁ KIẾN TRÚC HỆ ĐA TÁC NHÂN (ATAM rút gọn) VÀ GUARDRAILS
 
 - Môn học: CMU-SE 403
-- Sinh viên: [SV CẦN LÀM: họ tên, MSSV]
+- Sinh viên: Nguyễn Văn Huy – MSSV 1030
 - Công cụ AI: Claude (soạn nháp phân tích, sơ đồ, script). Nhật ký ở [AI_LOG.md](../AI_LOG.md).
 - Ngày lập: 2026-12-08
 

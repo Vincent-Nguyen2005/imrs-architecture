@@ -1,7 +1,7 @@
 # Software Architecture Document - Intelligent Medical Record System (IMRS)
 
 - Môn học: CMU-SE 403, Lab 7 (tổng hợp Lab 1 đến Lab 6 theo mẫu arc42)
-- Sinh viên: [SV CẦN LÀM: họ tên, MSSV]
+- Sinh viên: Nguyễn Văn Huy – MSSV 1030
 - Phiên bản: 1.0, ngày 2026-12-08
 - Quy ước: mọi con số có ghi nguồn trong ngoặc, ví dụ `(Lab 1, ASR-01)`. Số nào là giả định hoặc quyết định thiết kế thì ghi rõ và trỏ tới ADR.
 - Dấu vết Nháp – Kiểm – Sửa: bản nháp do AI soạn. Chú thích `<!-- Rà soát (AI): ... -->` là chỗ AI tự sửa khi rà soát. Chú thích `<!-- SV sửa: ... -->` chỉ dành cho câu **sinh viên** đã sửa sau khi đọc và kiểm chứng. (Tùy chọn) Nếu sinh viên tự sửa câu nào trong SAD thì thêm `<!-- SV sửa: ... -->` tại câu đó.

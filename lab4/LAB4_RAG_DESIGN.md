@@ -1,7 +1,7 @@
 # LAB 4: Phân tích và thiết kế phân hệ RAG, ghi quyết định kiến trúc bằng ADR
 
 - Môn học: CMU-SE 403, Kiến trúc và Thiết kế phần mềm (tích hợp AI/ML)
-- Sinh viên: [SV CẦN LÀM: họ tên, MSSV]
+- Sinh viên: Nguyễn Văn Huy – MSSV 1030
 - Hệ thống: Intelligent Medical Record System (IMRS), tính năng Trợ lý tra cứu phác đồ
 - Công cụ AI: Claude (nháp, kiểm chứng sơ bộ qua tìm kiếm web, render Mermaid bằng Mermaid CLI)
 - Ngày lập: 2026-11-07

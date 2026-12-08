@@ -1,5 +1,6 @@
 # LAB 5 – AI-Assisted Architecture Diagramming: Mô hình C4 và chiến thuật phục vụ mô hình LLM
 
+- Sinh viên: Nguyễn Văn Huy – MSSV 1030
 - Hệ thống: Intelligent Medical Record System (IMRS) – phân hệ **LLM Serving Gateway**
 - Môn học: CMU-SE 403 – Kiến trúc và Thiết kế Phần mềm (tích hợp AI/ML)
 - Công cụ AI dùng trong bài: Claude (xem `../AI_LOG.md`)

@@ -1,7 +1,7 @@
 # LAB 3 - DYNAMIC & BEHAVIORAL MODELING
 
 - Môn học: CMU-SE 403
-- Sinh viên: [SV CẦN LÀM: họ tên, MSSV]
+- Sinh viên: Nguyễn Văn Huy – MSSV 1030
 - Công cụ: PlantUML 1.2024.8, render cục bộ. Mã nguồn trong [src/](src/), ảnh trong [images/](images/).
 
 <!-- Rà soát: bản cũ chỉ có một đoạn PlantUML 2 lớp (RecordParser, VectorConnector) không thuộc yêu cầu Lab 3; thiếu C&C View, Sequence Diagram, phân tích độ trễ và legend → đã làm mới toàn bộ. Tên thành phần giữ theo đề Lab 3 và khớp Lab 2 (PostgreSQL). -->

@@ -107,7 +107,7 @@ File cũ không thuộc deliverable (`out/lab2/...`, `lab2/images/Class.png`, `D
 ## 5. Việc SV CẦN LÀM (không thể tự động hoặc không được giả lập)
 
 - [ ] **Đối chiếu PDF Lab Manual v3** với từng deliverable (không có PDF trong phiên rà soát).
-- [ ] **Điền thông tin cá nhân**: tìm `[SV CẦN LÀM: họ tên, MSSV]` trong README, Lab 1–7.
+- [x] **Điền thông tin cá nhân**: tìm `[SV CẦN LÀM: họ tên, MSSV]` trong README, Lab 1–7.
 - [ ] **Xác nhận mọi mục `[SV xác nhận]` trong AI_LOG.md**, sửa nếu không đúng trải nghiệm của mình; bổ sung đoạn phản tư cá nhân.
 - [ ] **Lab 4 mục 2.6**: viết lại đoạn giải thích pre-filter/post-filter bằng lời của mình (đề yêu cầu "bằng lời của mình").
 - [ ] **Lab 4 cột "Nguồn"** và **ADR-0001, ADR-0002 mục hệ quả tiêu cực**: cột Nguồn và các hệ quả tiêu cực hiện do AI ghi. Đề yêu cầu ít nhất 1 hệ quả tiêu cực **do SV tự phân tích** trong mỗi ADR: thêm một ý của riêng nhóm và ghi rõ "(SV phân tích)".
